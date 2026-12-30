@@ -3,8 +3,9 @@
 document.addEventListener('DOMContentLoaded', function() {
     console.log('Currency Converter loaded');
     
-    // ===== API KEYS =====
-    const FREECURRENCY_API_KEY = 'fca_live_fWqxQiG6QLgzm4uudN2n7UysTLc6829kvYhDTRu5';
+    // ===== API CONFIG =====
+    // Uses Frankfurter (free, keyless, HTTPS) — no API key exposed in client JS.
+    const EXCHANGE_API_BASE = 'https://api.frankfurter.dev/v1/latest';
     
     // ===== DOM Elements =====
     // Mode buttons
@@ -347,7 +348,7 @@ document.addEventListener('DOMContentLoaded', function() {
         basicResult.style.display = 'block';
     }
     
-    // ===== Advanced Conversion (FreeCurrencyAPI) =====
+    // ===== Advanced Conversion (Frankfurter free keyless API) =====
     async function convertAdvanced() {
         if (!advancedAmount || !advancedFrom || !advancedTo || !advancedResult || 
             !advancedFromAmount || !advancedToAmount || !advancedRate || !advancedUpdated) {
@@ -365,9 +366,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         try {
-            const url = `https://api.freecurrencyapi.com/v1/latest?apikey=${FREECURRENCY_API_KEY}&base_currency=${from}&currencies=${to}`;
-            
-            const response = await fetch(url);
+            const response = await fetch(`${EXCHANGE_API_BASE}?base=${encodeURIComponent(from)}&symbols=${encodeURIComponent(to)}`);
             
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
@@ -375,38 +374,22 @@ document.addEventListener('DOMContentLoaded', function() {
             
             const data = await response.json();
             
-            if (data.data && data.data[to]) {
-                const rate = data.data[to];
+            if (data.rates && data.rates[to]) {
+                const rate = data.rates[to];
                 const result = amount * rate;
-                showAdvancedResult(amount, result, rate);
+                showAdvancedResult(amount, result, rate, data.date);
             } else {
-                throw new Error('No rate data received');
+                throw new Error('Currency pair not supported by free live rate feed');
             }
         } catch (error) {
             console.error('Advanced conversion error:', error);
-            
-            // Fallback to Frankfurter
-            try {
-                const fallbackUrl = `https://api.frankfurter.dev/v1/latest?base=${from}&symbols=${to}`;
-                const response = await fetch(fallbackUrl);
-                const data = await response.json();
-                
-                if (data.rates && data.rates[to]) {
-                    const rate = data.rates[to];
-                    const result = amount * rate;
-                    showAdvancedResult(amount, result, rate, data.date, true);
-                } else {
-                    throw new Error('Fallback failed');
-                }
-            } catch (fallbackError) {
-                advancedResult.innerHTML = `
-                    <div style="color: #ef4444; text-align: center;">
-                        <i class="fas fa-exclamation-circle" style="font-size: 2rem; margin-bottom: 10px;"></i>
-                        <p>Conversion failed. Please try again.</p>
-                    </div>
-                `;
-                advancedResult.style.display = 'block';
-            }
+            advancedResult.innerHTML = `
+                <div style="color: #ef4444; text-align: center;">
+                    <i class="fas fa-exclamation-circle" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <p>Conversion unavailable for this currency pair. Please try another pair.</p>
+                </div>
+            `;
+            advancedResult.style.display = 'block';
         }
     }
     

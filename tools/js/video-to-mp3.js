@@ -3,8 +3,9 @@
 document.addEventListener('DOMContentLoaded', function() {
     console.log('YouTube to MP3 Converter loaded with RapidAPI');
     
-    // 🔑 YOUR RAPIDAPI KEY (from your curl command)
-    const RAPIDAPI_KEY = '4b36c31694msh1cdcec0b31dc05bp11f6f8jsn9c48a958e28f';
+    // Route RapidAPI requests through a backend proxy (e.g. Cloudflare Worker secret)
+    // so your API key is never exposed in public client-side JS.
+    const MP3_PROXY_URL = 'https://proxy.toolsnova-official.workers.dev/api/yt-mp3';
     const RAPIDAPI_HOST = 'youtube-mp36.p.rapidapi.com';
     
     // DOM elements
@@ -64,19 +65,27 @@ document.addEventListener('DOMContentLoaded', function() {
         return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
     }
     
-    // Convert YouTube to MP3 using RapidAPI
+    // Convert YouTube to MP3 via server-side proxy
     async function convertToMP3(videoId) {
-        const url = `https://${RAPIDAPI_HOST}/dl?id=${videoId}`;
+        if (!MP3_PROXY_URL) {
+            throw new Error('MP3 converter proxy is not configured. Move your RapidAPI key to a Cloudflare Worker secret.');
+        }
+        const url = `${MP3_PROXY_URL}?id=${encodeURIComponent(videoId)}`;
         
         try {
             const response = await fetch(url, {
                 method: 'GET',
                 headers: {
-                    'Content-Type': 'application/json',
-                    'x-rapidapi-host': RAPIDAPI_HOST,
-                    'x-rapidapi-key': RAPIDAPI_KEY
+                    'Content-Type': 'application/json'
                 }
             });
+            
+            if (response.status === 429) {
+                const errData = await response.json().catch(() => ({}));
+                const limitErr = new Error(errData.message || 'Daily MP3 limit reached. Please try again later!');
+                limitErr.isRateLimit = true;
+                throw limitErr;
+            }
             
             if (!response.ok) {
                 throw new Error(`API error: ${response.status}`);
@@ -158,7 +167,13 @@ document.addEventListener('DOMContentLoaded', function() {
         } catch (error) {
             console.error('Conversion error:', error);
             loading.style.display = 'none';
-            showError('Failed to process video. Please check your API key or try again.');
+            if (error.isRateLimit) {
+                showError(error.message);
+            } else if (error.message.includes('proxy')) {
+                showError('YouTube to MP3 is temporarily unavailable while we update the API.');
+            } else {
+                showError('Failed to process video. Please try again.');
+            }
         }
     }
     
@@ -179,9 +194,6 @@ document.addEventListener('DOMContentLoaded', function() {
         if (currentVideoData.link) {
             // Open download link in new tab
             window.open(currentVideoData.link, '_blank');
-            
-            // Track usage
-            trackToolUsage();
         } else {
             // Fallback - open YouTube video
             if (confirm('Direct download link not available. Open YouTube video instead?')) {

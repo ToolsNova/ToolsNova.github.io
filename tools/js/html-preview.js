@@ -65,32 +65,6 @@ document.addEventListener('DOMContentLoaded', function() {
         basic: `<!DOCTYPE html>
 <html>
 <head>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "ToolsNova [Tool Name]",
-  "operatingSystem": "Any",
-  "applicationCategory": "MultimediaApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}
-</script>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EWG766C86Y"></script>
-
-
-
-<!-- Favicon - For tool pages (inside /tools/ folder) -->
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
-<link rel="manifest" href="../assets/images/site.webmanifest">
-<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
-
     <title>My Page</title>
     <style>
         body {
@@ -141,41 +115,12 @@ document.addEventListener('DOMContentLoaded', function() {
             <li>Copy and download HTML</li>
         </ul>
     </div>
-<!-- Monetag Clean Ads - Push + In-Page + Direct Link -->
-
-<script>(function(s){s.dataset.zone='10792811',s.src='https://izcle.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </body>
 </html>`,
 
         form: `<!DOCTYPE html>
 <html>
 <head>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "ToolsNova [Tool Name]",
-  "operatingSystem": "Any",
-  "applicationCategory": "MultimediaApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}
-</script>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EWG766C86Y"></script>
-
-
-
-<!-- Favicon - For tool pages (inside /tools/ folder) -->
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
-<link rel="manifest" href="../assets/images/site.webmanifest">
-<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
-
     <title>Contact Form</title>
     <style>
         body {
@@ -255,41 +200,12 @@ document.addEventListener('DOMContentLoaded', function() {
             <button type="submit">Send Message</button>
         </form>
     </div>
-<!-- Monetag Clean Ads - Push + In-Page + Direct Link -->
-
-<script>(function(s){s.dataset.zone='10792811',s.src='https://izcle.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </body>
 </html>`,
 
         dashboard: `<!DOCTYPE html>
 <html>
 <head>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "ToolsNova [Tool Name]",
-  "operatingSystem": "Any",
-  "applicationCategory": "MultimediaApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}
-</script>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EWG766C86Y"></script>
-
-
-
-<!-- Favicon - For tool pages (inside /tools/ folder) -->
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
-<link rel="manifest" href="../assets/images/site.webmanifest">
-<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
-
     <title>Analytics Dashboard</title>
     <style>
         * {
@@ -470,9 +386,6 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
-<!-- Monetag Clean Ads - Push + In-Page + Direct Link -->
-
-<script>(function(s){s.dataset.zone='10792811',s.src='https://izcle.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </body>
 </html>`
     };
@@ -491,37 +404,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         let html = htmlInput.value;
         if (!html || html.trim() === '') {
-            html = '<!DOCTYPE html><html><head>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "ToolsNova [Tool Name]",
-  "operatingSystem": "Any",
-  "applicationCategory": "MultimediaApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}
-</script>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EWG766C86Y"></script>
-
-
-
-<!-- Favicon - For tool pages (inside /tools/ folder) -->
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
-<link rel="manifest" href="../assets/images/site.webmanifest">
-<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
-<title>Empty Preview</title>
-</head><body><h3>Start typing HTML to see preview...</h3><!-- Monetag Clean Ads - Push + In-Page + Direct Link -->
-
-<script>(function(s){s.dataset.zone='10792811',s.src='https://izcle.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-</body></html>';
+            html = '<!DOCTYPE html><html><head><title>Empty Preview</title></head><body><h3>Start typing HTML to see preview...</h3></body></html>';
         }
         
         const previewDoc = preview.contentDocument || preview.contentWindow.document;

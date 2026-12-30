@@ -127,19 +127,27 @@ document.addEventListener('DOMContentLoaded', function() {
             const originalUrl = URL.createObjectURL(selectedFile);
             originalImage.src = originalUrl;
             
-            // USE A SIMPLE API INSTEAD - 50 free images/month
-            const formData = new FormData();
-            formData.append('image_file', selectedFile);
-            formData.append('size', 'auto');
+            // Route background removal through a server-side proxy (Cloudflare Worker)
+            // so your ClearBackdrop API key is stored as a secret, never in public client JS.
+            const BG_REMOVER_PROXY_URL = 'https://proxy.toolsnova-official.workers.dev/api/remove-bg';
+            if (!BG_REMOVER_PROXY_URL) {
+                throw new Error('Background Remover proxy is not configured yet. Move your ClearBackdrop key to a Cloudflare Worker secret and set BG_REMOVER_PROXY_URL.');
+            }
             
-            const response = await fetch('https://api.remove.bg/v1.0/removebg', {
+            const formData = new FormData();
+            formData.append('image', selectedFile);
+            
+            const response = await fetch(BG_REMOVER_PROXY_URL, {
                 method: 'POST',
-                headers: {
-                    'X-Api-Key': '2UnKeDwwj7CTi9zXTJuGva9f' // Get from remove.bg
-                },
                 body: formData
             });
             
+            if (response.status === 429) {
+                const errData = await response.json().catch(() => ({}));
+                const limitErr = new Error(errData.message || 'Daily limit reached. Please try again tomorrow!');
+                limitErr.isRateLimit = true;
+                throw limitErr;
+            }
             if (!response.ok) throw new Error('Failed to process');
             
             const resultBlob = await response.blob();
@@ -155,7 +163,13 @@ document.addEventListener('DOMContentLoaded', function() {
         } catch (error) {
             console.error('Error:', error);
             loading.style.display = 'none';
-            showError('Failed to process image. Please try again.');
+            if (error.isRateLimit) {
+                showError(error.message);
+            } else if (error.message.includes('proxy')) {
+                showError('Background Remover is temporarily unavailable while we update the API.');
+            } else {
+                showError('Failed to process image. Please try again.');
+            }
         }
         
         removeBtn.disabled = false;

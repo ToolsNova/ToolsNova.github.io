@@ -73,31 +73,30 @@ let guestUses = getCurrentGuestUses();
 
 // ===== TOOLS DATABASE - ONLY TOOLS THAT EXIST IN tools.html =====
 const tools = [
-    { id: 1, name: "YouTube Thumbnail Downloader", desc: "Download any video thumbnail in HD quality", icon: "fa-brands fa-youtube", cat: "media", popular: true, url: "tools/yt-thumbnail.html" },
-    { id: 2, name: "YouTube to MP3", desc: "Convert YouTube videos to MP3 audio", icon: "fa-solid fa-music", cat: "media", popular: true, url: "https://toolsnova.github.io/YouTube-to-MP3-ToolsNova/" },
-    { id: 3, name: "YouTube Transcript Generator", desc: "Get transcripts from any YouTube video", icon: "fa-solid fa-closed-captioning", cat: "media", popular: true, url: "tools/yt-transcript.html" },
-    { id: 4, name: "Image Compressor", desc: "Reduce image file size without losing quality", icon: "fa-solid fa-compress", cat: "media", popular: false, url: "tools/image-compressor.html" },
-    { id: 5, name: "QR Code Generator", desc: "Create QR codes for URLs, text, WiFi", icon: "fa-solid fa-qrcode", cat: "media", popular: true, url: "tools/qr-generator.html" },
-    { id: 6, name: "AI Chat Assistant", desc: "Chat with AI assistant", icon: "fa-solid fa-comment-dots", cat: "ai", popular: true, url: "ai-assistant.html" },
-    { id: 7, name: "Background Remover", desc: "Remove image backgrounds with AI", icon: "fa-solid fa-eraser", cat: "ai", popular: true, url: "tools/background-remover.html" },
-    { id: 8, name: "AI Content Detector", desc: "Check if text was written by AI", icon: "fa-solid fa-robot", cat: "ai", popular: true, url: "tools/ai-content-detector.html" },
-    { id: 9, name: "AI Grammar Checker", desc: "Fix grammar and spelling mistakes", icon: "fa-solid fa-spell-check", cat: "ai", popular: false, url: "tools/ai-grammar-checker.html" },
-    { id: 10, name: "AI Text Summarizer", desc: "Summarize long articles and texts", icon: "fa-solid fa-compress-alt", cat: "ai", popular: false, url: "tools/ai-text-summarizer.html" },
-    { id: 11, name: "Image Editor", desc: "Crop, rotate, adjust images", icon: "fa-solid fa-paint-brush", cat: "image", popular: true, url: "tools/image-editor.html" },
-    { id: 12, name: "Image to PNG Converter", desc: "Convert images to PNG format", icon: "fa-solid fa-file-image", cat: "image", popular: true, url: "tools/image-to-png.html" },
-    { id: 13, name: "Screenshot to Text (OCR)", desc: "Extract text from images", icon: "fa-solid fa-text", cat: "image", popular: true, url: "tools/ocr.html" },
-    { id: 14, name: "Brightness & Contrast", desc: "Adjust image brightness and contrast", icon: "fa-solid fa-sun", cat: "image", popular: false, url: "tools/brightness-contrast.html" },
-    { id: 15, name: "Crop & Rotate", desc: "Crop, rotate, and flip images", icon: "fa-solid fa-crop", cat: "image", popular: true, url: "tools/crop-rotate.html" },
-    { id: 16, name: "Resize Image", desc: "Change image dimensions", icon: "fa-solid fa-expand", cat: "image", popular: true, url: "tools/resize-image.html" },
-    { id: 17, name: "Python Editor", desc: "Write and run Python code online", icon: "fa-brands fa-python", cat: "code", popular: true, url: "tools/python-editor.html" },
-    { id: 18, name: "Live HTML/CSS/JS Editor", desc: "Live preview HTML, CSS, JavaScript", icon: "fa-brands fa-html5", cat: "code", popular: true, url: "tools/live-editor.html" },
-    { id: 19, name: "JSON Formatter", desc: "Format and validate JSON data", icon: "fa-solid fa-brackets-curly", cat: "code", popular: true, url: "tools/json-formatter.html" },
-    { id: 20, name: "CSS Minifier", desc: "Compress CSS code", icon: "fa-brands fa-css3", cat: "code", popular: false, url: "tools/css-minifier.html" },
-    { id: 21, name: "HTML Preview", desc: "Live HTML rendering", icon: "fa-brands fa-html5", cat: "code", popular: false, url: "tools/html-preview.html" },
-    { id: 22, name: "Age Calculator", desc: "Calculate exact age in years, months, days", icon: "fa-solid fa-cake-candles", cat: "calc", popular: true, url: "tools/age-calculator.html" },
-    { id: 23, name: "Discount Calculator", desc: "Calculate sale prices and discounts", icon: "fa-solid fa-tags", cat: "calc", popular: true, url: "tools/discount-calculator.html" },
-    { id: 24, name: "Currency Converter", desc: "Convert between currencies with live rates", icon: "fa-solid fa-coins", cat: "calc", popular: true, url: "tools/currency-converter.html" },
-    { id: 25, name: "BMI Calculator", desc: "Calculate Body Mass Index", icon: "fa-solid fa-weight-scale", cat: "calc", popular: false, url: "tools/bmi-calculator.html" }
+    { id: 1, name: "YouTube Thumbnail Downloader", desc: "Download any video thumbnail in HD quality", icon: "fa-brands fa-youtube", cat: "media", popular: true, url: "tools/yt-thumbnail.html", keywords: "yt thumb thumbnail image cover picture photo download save hd 1080p maxres youtube video grabber" },
+    { id: 2, name: "YouTube to MP3", desc: "Convert YouTube videos to MP3 audio", icon: "fa-solid fa-music", cat: "media", popular: true, url: "https://toolsnova.github.io/YouTube-to-MP3-ToolsNova/", keywords: "yt mp3 audio music song sound download downloader convert converter extract video youtube" },
+    { id: 3, name: "YouTube Transcript Generator", desc: "Get transcripts from any YouTube video", icon: "fa-solid fa-closed-captioning", cat: "media", popular: true, url: "tools/yt-transcript.html", keywords: "yt transcript captions subtitles cc srt vtt txt text script extract youtube video" },
+    { id: 4, name: "Image Compressor", desc: "Reduce image file size without losing quality", icon: "fa-solid fa-compress", cat: "media", popular: false, url: "tools/image-compressor.html", keywords: "compress shrink optimize smaller size kb mb photo pic picture image jpg jpeg png webp reduce" },
+    { id: 5, name: "QR Code Generator", desc: "Create QR codes for URLs, text, WiFi", icon: "fa-solid fa-qrcode", cat: "media", popular: true, url: "tools/qr-generator.html", keywords: "qr qrcode barcode scan link url wifi text generator maker create" },
+    { id: 7, name: "Background Remover", desc: "Remove image backgrounds with AI", icon: "fa-solid fa-eraser", cat: "ai", popular: true, url: "tools/background-remover.html", keywords: "bg remove background eraser cutout transparent png photo pic picture ai backdrop clear" },
+    { id: 8, name: "AI Content Detector", desc: "Check if text was written by AI", icon: "fa-solid fa-robot", cat: "ai", popular: true, url: "tools/ai-content-detector.html", keywords: "ai detector check chatgpt gpt human written plagiarism text scanner analyzer" },
+    { id: 9, name: "AI Grammar Checker", desc: "Fix grammar and spelling mistakes", icon: "fa-solid fa-spell-check", cat: "ai", popular: false, url: "tools/ai-grammar-checker.html", keywords: "grammar spell spelling punctuation proofread fix check correct writing english text ai" },
+    { id: 10, name: "AI Text Summarizer", desc: "Summarize long articles and texts", icon: "fa-solid fa-compress-alt", cat: "ai", popular: false, url: "tools/ai-text-summarizer.html", keywords: "summarize summary summariser tldr shorten article essay notes key points bullet ai text" },
+    { id: 11, name: "Image Editor", desc: "Crop, rotate, adjust images", icon: "fa-solid fa-paint-brush", cat: "image", popular: true, url: "tools/image-editor.html", keywords: "edit photo pic picture image filters adjust crop rotate flip draw effects" },
+    { id: 12, name: "Image to PNG Converter", desc: "Convert images to PNG format", icon: "fa-solid fa-file-image", cat: "image", popular: true, url: "tools/image-to-png.html", keywords: "convert converter png jpg jpeg webp gif bmp image photo pic format change" },
+    { id: 13, name: "Screenshot to Text (OCR)", desc: "Extract text from images", icon: "fa-solid fa-file-lines", cat: "image", popular: true, url: "tools/ocr.html", keywords: "ocr screenshot image photo pic to text extract read scan words copy character recognition" },
+    { id: 14, name: "Brightness & Contrast", desc: "Adjust image brightness and contrast", icon: "fa-solid fa-sun", cat: "image", popular: false, url: "tools/brightness-contrast.html", keywords: "bright brightness contrast lighten darken exposure lighting photo pic picture image adjust" },
+    { id: 15, name: "Crop & Rotate", desc: "Crop, rotate, and flip images", icon: "fa-solid fa-crop", cat: "image", popular: true, url: "tools/crop-rotate.html", keywords: "crop rotate flip turn trim cut photo pic picture image mirror" },
+    { id: 16, name: "Resize Image", desc: "Change image dimensions", icon: "fa-solid fa-expand", cat: "image", popular: true, url: "tools/resize-image.html", keywords: "resize scale dimension width height px pixel size photo pic picture image shrink enlarge" },
+    { id: 17, name: "Python Editor", desc: "Write and run Python code online", icon: "fa-brands fa-python", cat: "code", popular: true, url: "tools/python-editor.html", keywords: "py python ide compiler run runner execute code script editor sandbox online dev" },
+    { id: 18, name: "Live HTML/CSS/JS Editor", desc: "Live preview HTML, CSS, JavaScript", icon: "fa-brands fa-html5", cat: "code", popular: true, url: "tools/live-editor.html", keywords: "html css js javascript codepen playground sandbox web live editor code preview dev" },
+    { id: 19, name: "JSON Formatter", desc: "Format and validate JSON data", icon: "fa-solid fa-code", cat: "code", popular: true, url: "tools/json-formatter.html", keywords: "json format formatter beautify prettify validate validator minify parser tree api code dev" },
+    { id: 20, name: "CSS Minifier", desc: "Compress CSS code", icon: "fa-brands fa-css3", cat: "code", popular: false, url: "tools/css-minifier.html", keywords: "css minify minifier compress optimize shrink stylesheet style code dev" },
+    { id: 21, name: "HTML Preview", desc: "Live HTML rendering", icon: "fa-brands fa-html5", cat: "code", popular: false, url: "tools/html-preview.html", keywords: "html preview viewer render test live editor code webpage dev" },
+    { id: 22, name: "Age Calculator", desc: "Calculate exact age in years, months, days", icon: "fa-solid fa-cake-candles", cat: "calc", popular: true, url: "tools/age-calculator.html", keywords: "age birthday dob birth date years months days calculator calc how old" },
+    { id: 23, name: "Discount Calculator", desc: "Calculate sale prices and discounts", icon: "fa-solid fa-tags", cat: "calc", popular: true, url: "tools/discount-calculator.html", keywords: "discount sale price off percent percentage savings money shopping calculator calc" },
+    { id: 24, name: "Currency Converter", desc: "Convert between currencies with live rates", icon: "fa-solid fa-coins", cat: "calc", popular: true, url: "tools/currency-converter.html", keywords: "currency money forex exchange rate convert converter usd eur inr gbp jpy cad aud calculator calc" },
+    { id: 25, name: "BMI Calculator", desc: "Calculate Body Mass Index", icon: "fa-solid fa-weight-scale", cat: "calc", popular: false, url: "tools/bmi-calculator.html", keywords: "bmi body mass index weight height health fitness calculator calc" }
 ];
 
 // ===== DISPLAY TOOLS =====
@@ -173,9 +172,12 @@ function updateGuestDisplay() {
     // Update global variable
     guestUses = currentUses;
     
-    // Update UI elements
-    if (usesLeft) usesLeft.textContent = remaining;
-    if (usageCounter) usageCounter.textContent = `${remaining}/3 uses left`;
+    // Update UI elements (preserve inner HTML / signup link inside #usageCounter)
+    if (usesLeft) {
+        usesLeft.textContent = remaining;
+    } else if (usageCounter) {
+        usageCounter.textContent = `${remaining}/${maxGuestUses} uses left`;
+    }
     
     // Update user badge
     if (userBadge && !auth.currentUser) {
@@ -478,29 +480,140 @@ auth.onAuthStateChanged((user) => {
 if (logoutBtn) logoutBtn.onclick = (e) => { e.preventDefault(); showLogoutConfirmation(); };
 if (footerLogout) footerLogout.onclick = (e) => { e.preventDefault(); showLogoutConfirmation(); };
 
-// ===== SEARCH =====
+// ===== SMART SEARCH (aliases, multi-word, typo tolerance, relevance ranking) =====
+function normalizeSearchText(str) {
+    return String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function editDistance(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 3;
+    const prev = new Array(b.length + 1);
+    const curr = new Array(b.length + 1);
+    for (let j = 0; j <= b.length; j++) prev[j] = j;
+    for (let i = 1; i <= a.length; i++) {
+        curr[0] = i;
+        for (let j = 1; j <= b.length; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            curr[j] = Math.min(curr[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+        }
+        for (let j = 0; j <= b.length; j++) prev[j] = curr[j];
+    }
+    return prev[b.length];
+}
+
+function scoreToolMatch(tool, rawQuery) {
+    const query = normalizeSearchText(rawQuery);
+    if (!query) return 0;
+
+    const name = normalizeSearchText(tool.name);
+    const desc = normalizeSearchText(tool.desc);
+    const cat = normalizeSearchText(tool.cat);
+    const keywords = normalizeSearchText(tool.keywords || '');
+    const haystack = `${name} ${keywords} ${desc} ${cat}`;
+    const hayWords = haystack.split(' ');
+    const nameWords = name.split(' ');
+
+    // Phrase bonuses
+    let score = 0;
+    if (name === query) score += 200;
+    else if (name.startsWith(query)) score += 120;
+    else if (name.includes(query)) score += 80;
+    else if (keywords.includes(query)) score += 50;
+    else if (desc.includes(query)) score += 30;
+
+    // Multi-word + fuzzy token matching
+    const tokens = query.split(' ');
+    let matchedTokens = 0;
+    for (const token of tokens) {
+        if (nameWords.some(w => w === token)) {
+            score += 40;
+            matchedTokens++;
+        } else if (nameWords.some(w => w.startsWith(token))) {
+            score += 30;
+            matchedTokens++;
+        } else if (name.includes(token)) {
+            score += 22;
+            matchedTokens++;
+        } else if (keywords.split(' ').some(w => w === token || w.startsWith(token))) {
+            score += 18;
+            matchedTokens++;
+        } else if (desc.includes(token) || cat === token) {
+            score += 10;
+            matchedTokens++;
+        } else if (token.length >= 4) {
+            const maxDist = token.length >= 7 ? 2 : 1;
+            let bestDist = maxDist + 1;
+            for (const w of hayWords) {
+                if (w.length < 3) continue;
+                const d = editDistance(token, w);
+                if (d < bestDist) bestDist = d;
+            }
+            if (bestDist <= maxDist) {
+                score += bestDist === 1 ? 10 : 4;
+                matchedTokens++;
+            }
+        }
+    }
+
+    // Require every word in a multi-word query to match (exact, alias, or typo)
+    if (matchedTokens < tokens.length) return 0;
+    return score;
+}
+
+function escapeSearchHtml(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function runToolSearch(rawValue) {
+    const value = rawValue.trim();
+    if (value.length > 0) {
+        const results = tools
+            .map(tool => ({ tool, score: scoreToolMatch(tool, value) }))
+            .filter(entry => entry.score > 0)
+            .sort((a, b) => b.score - a.score || a.tool.name.localeCompare(b.tool.name))
+            .map(entry => entry.tool);
+
+        if (resultCount) resultCount.textContent = `(${results.length} ${results.length === 1 ? 'tool' : 'tools'})`;
+        if (results.length > 0) {
+            displayTools(searchGrid, results);
+        } else {
+            searchGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px;">
+                <i class="fas fa-search" style="font-size: 3rem; opacity: 0.5;"></i>
+                <h3>No tools found for "${escapeSearchHtml(value)}"</h3>
+                <p style="color: var(--text-secondary); margin-top: 8px;">Try keywords like <strong>yt</strong>, <strong>bg</strong>, <strong>image</strong>, <strong>ai</strong>, <strong>json</strong>, or <strong>calculator</strong>.</p>
+            </div>`;
+        }
+        if (popularSection) popularSection.style.display = 'none';
+        if (searchSection) searchSection.style.display = 'block';
+    } else {
+        if (popularSection) popularSection.style.display = 'block';
+        if (searchSection) searchSection.style.display = 'none';
+    }
+}
+
 if (searchInput) {
     searchInput.oninput = function() {
-        const value = this.value.toLowerCase().trim();
-        if (value.length > 0) {
-            const results = tools.filter(tool => tool.name.toLowerCase().includes(value) || tool.desc.toLowerCase().includes(value));
-            if (resultCount) resultCount.textContent = `(${results.length} tools)`;
-            if (results.length > 0) { displayTools(searchGrid, results); } 
-            else { searchGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:60px;"><i class="fas fa-search" style="font-size: 3rem;"></i><h3>No tools found</h3></div>'; }
-            if (popularSection) popularSection.style.display = 'none';
-            if (searchSection) searchSection.style.display = 'block';
-        } else {
-            if (popularSection) popularSection.style.display = 'block';
-            if (searchSection) searchSection.style.display = 'none';
-        }
+        runToolSearch(this.value);
     };
+    searchInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            this.value = '';
+            runToolSearch('');
+        }
+    });
 }
 
 if (clearBtn) {
     clearBtn.onclick = () => {
-        if (searchInput) searchInput.value = '';
-        if (popularSection) popularSection.style.display = 'block';
-        if (searchSection) searchSection.style.display = 'none';
+        if (searchInput) {
+            searchInput.value = '';
+            searchInput.focus();
+        }
+        runToolSearch('');
     };
 }
 
@@ -550,7 +663,6 @@ if (mobileBtn) {
     </div>
     <div class="mobile-menu-links">
         <a href="${basePath}index.html" class="mobile-link">Home</a>
-        <a href="${basePath}ai-assistant.html" class="mobile-link">AI Assistant</a>
         <a href="${basePath}tools.html" class="mobile-link">All Tools</a>
         <a href="${basePath}changelog.html" class="mobile-link">What's New!</a>
         <div class="mobile-menu-category-title">For You! 🔥</div>
@@ -663,7 +775,6 @@ function initDesktopSidebar() {
         
         function isActive(href) {
             if (href === 'index.html' && (currentPath === '/' || currentPath === '/index.html' || currentPath.endsWith('index.html'))) return true;
-            if (href === 'ai-assistant.html' && (currentPath.includes('ai-assistant') || currentPath.includes('ai-assistant.html'))) return true;
             if (href === 'tools.html' && (currentPath.includes('tools.html') || currentPath === '/tools.html')) return true;
             if (href === 'changelog.html' && (currentPath.includes('changelog') || currentPath.includes('changelog.html'))) return true;
             if (href === 'about.html' && (currentPath.includes('about') || currentPath.includes('about.html'))) return true;
@@ -676,7 +787,6 @@ function initDesktopSidebar() {
         let html = `<div class="desktop-sidebar-header"><div class="desktop-sidebar-logo"><i class="fas fa-star"></i><span>ToolsNova</span></div></div>
             <div class="desktop-sidebar-links">
             <a href="${basePath}index.html" class="desktop-sidebar-link ${isActive('index.html') ? 'active' : ''}" data-tooltip="Home"><i class="fas fa-home"></i><span>Home</span></a>
-            <a href="${basePath}ai-assistant.html" class="desktop-sidebar-link ${isActive('ai-assistant.html') ? 'active' : ''}" data-tooltip="AI Assistant"><i class="fas fa-robot"></i><span>AI Assistant</span></a>
             <a href="${basePath}tools.html" class="desktop-sidebar-link ${isActive('tools.html') ? 'active' : ''}" data-tooltip="All Tools"><i class="fas fa-tools"></i><span>All Tools</span></a>
             <a href="${basePath}changelog.html" class="desktop-sidebar-link ${isActive('changelog.html') ? 'active' : ''}" data-tooltip="What's New"><i class="fa-solid fa-rocket"></i><span>What's New!</span></a>
             <div class="desktop-sidebar-category-title">For You! 🔥</div>
@@ -792,10 +902,6 @@ function highlightActiveNav() {
                  currentPage === 'changelog.html') {
             link.classList.add('active');
         }
-        else if ((href === 'ai-assistant.html' || href === './ai-assistant.html') && 
-                 currentPage === 'ai-assistant.html') {
-            link.classList.add('active');
-        }
         else if ((href === 'index.html' || href === './index.html') && 
                  (currentPage === 'index.html' || currentPage === '' || currentPath === '/' || currentPath.endsWith('/index.html'))) {
             link.classList.add('active');
@@ -825,7 +931,6 @@ function highlightActiveNav() {
                 'a[href^="/"]',
                 'a[href^="index.html"]',
                 'a[href^="tools.html"]',
-                'a[href^="ai-assistant.html"]',
                 'a[href^="about.html"]',
                 'a[href^="login.html"]',
                 'a[href^="signup.html"]',
@@ -922,6 +1027,7 @@ function showLimitReachedModal() {
     modalOverlay.className = 'modal-overlay';
     document.body.appendChild(modalOverlay);
     
+    const authBase = window.location.pathname.includes('/tools/') ? '../' : '';
     modalOverlay.innerHTML = `
         <div class="modal-container" style="max-width: 400px; text-align: center;">
             <div class="modal-header" style="justify-content: center; border-bottom: none;">
@@ -936,8 +1042,8 @@ function showLimitReachedModal() {
                     <i class="fas fa-crown" style="font-size: 32px; color: #ffd700; margin-bottom: 10px; display: block;"></i>
                     <p style="color: white; font-weight: bold; margin-bottom: 15px;">Sign up for unlimited access!</p>
                     <div style="display: flex; gap: 10px; justify-content: center;">
-                        <a href="signup.html" style="background: white; color: #3b82f6; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold;">Sign Up Free</a>
-                        <a href="login.html" style="background: transparent; color: white; border: 1px solid white; padding: 10px 20px; border-radius: 8px; text-decoration: none;">Login</a>
+                        <a href="${authBase}signup.html" style="background: white; color: #3b82f6; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold;">Sign Up Free</a>
+                        <a href="${authBase}login.html" style="background: transparent; color: white; border: 1px solid white; padding: 10px 20px; border-radius: 8px; text-decoration: none;">Login</a>
                     </div>
                 </div>
                 <p style="font-size: 0.85rem; color: var(--text-secondary);">
@@ -976,123 +1082,30 @@ window.closeLimitReachedModal = function() {
 
 // ===== GLOBAL TOOL LINK INTERCEPTOR - STRONGER VERSION =====
 function initGlobalLinkInterceptor() {
-    // Select all tool links
-    const toolSelectors = [
-        'a[href*="tools/"]',
-        'a[href*="yt-thumbnail"]',
-        'a[href*="video-to-mp3"]',
-        'a[href*="yt-transcript"]',
-        'a[href*="age-calculator"]',
-        'a[href*="discount-calculator"]',
-        'a[href*="bmi-calculator"]',
-        'a[href*="currency-converter"]',
-        'a[href*="image-compressor"]',
-        'a[href*="qr-generator"]',
-        'a[href*="background-remover"]',
-        'a[href*="ai-content-detector"]',
-        'a[href*="ai-grammar-checker"]',
-        'a[href*="ai-text-summarizer"]',
-        'a[href*="image-editor"]',
-        'a[href*="image-to-png"]',
-        'a[href*="ocr"]',
-        'a[href*="python-editor"]',
-        'a[href*="live-editor"]',
-        'a[href*="json-formatter"]',
-        'a[href*="ai-assistant.html"]',
-        '.tool-link',  // Catch by class
-        '.tool-card a' // Catch tool card links
-    ];
-    
-    const selector = toolSelectors.join(',');
-    
-    function blockToolLink(event) {
-        const link = event.currentTarget;
+    function isToolLink(link) {
+        if (!link) return false;
         const href = link.getAttribute('href');
-        
-        // Skip if it's a hash link or javascript: or external
-        if (!href || href === '#' || href.startsWith('javascript:') || href.startsWith('http')) {
-            return;
-        }
-        
-        // Skip if it's login/signup pages (don't block those)
-        if (href.includes('login.html') || href.includes('signup.html')) {
-            return;
-        }
-        
-        // Check if user is logged in
-        const user = auth.currentUser;
-        if (user) return true; // Logged in users can access
-        
-        // Check guest limit
-        const currentUses = getCurrentGuestUses();
-        if (currentUses >= maxGuestUses) {
+        if (!href || href === '#' || href.startsWith('javascript:')) return false;
+        if (href.includes('login.html') || href.includes('signup.html')) return false;
+        if (href.includes('YouTube-to-MP3-ToolsNova')) return true;
+        if (href.startsWith('http')) return false;
+        if (link.matches('.tool-link, .tool-card a')) return true;
+        return /(tools\/|yt-thumbnail|video-to-mp3|yt-transcript|age-calculator|discount-calculator|bmi-calculator|currency-converter|image-compressor|qr-generator|background-remover|ai-content-detector|ai-grammar-checker|ai-text-summarizer|image-editor|image-to-png|ocr|python-editor|live-editor|json-formatter|css-minifier|html-preview|resize-image|crop-rotate|brightness-contrast)/.test(href);
+    }
+
+    // Single delegated capture-phase listener (no MutationObserver needed)
+    document.addEventListener('click', function(event) {
+        const target = event.target.closest('a');
+        if (!isToolLink(target)) return;
+
+        if (!auth.currentUser && getCurrentGuestUses() >= maxGuestUses) {
             event.preventDefault();
             event.stopPropagation();
             event.stopImmediatePropagation();
-            
             showLimitReachedModal();
             return false;
         }
-        
-        return true;
-    }
-    
-    // Attach listeners with capture phase to catch all clicks
-    function attachLinkListeners() {
-        const links = document.querySelectorAll(selector);
-        links.forEach(link => {
-            // Remove existing listeners to avoid duplicates
-            link.removeEventListener('click', blockToolLink, true);
-            link.addEventListener('click', blockToolLink, true);
-        });
-    }
-    
-    // Also intercept clicks on document level (catch-all)
-    document.addEventListener('click', function(event) {
-        let target = event.target;
-        // Find closest anchor tag
-        while (target && target !== document && target.tagName !== 'A') {
-            target = target.parentElement;
-        }
-        
-        if (target && target.tagName === 'A') {
-            const href = target.getAttribute('href');
-            
-            if (href && (href.includes('tools/') || href.includes('yt-thumbnail') || href.includes('video-to-mp3') || href.includes('age-calculator') || href.includes('discount-calculator'))) {
-                // Skip login/signup
-                if (href.includes('login.html') || href.includes('signup.html')) {
-                    return;
-                }
-                
-                const user = auth.currentUser;
-                if (!user) {
-                    const currentUses = getCurrentGuestUses();
-                    if (currentUses >= maxGuestUses) {
-                        event.preventDefault();
-                        event.stopPropagation();
-                        showLimitReachedModal();
-                        return false;
-                    }
-                }
-            }
-        }
     }, true);
-    
-    // Initial attachment
-    attachLinkListeners();
-    
-    // Re-attach when DOM changes
-    const observer = new MutationObserver(function() {
-        attachLinkListeners();
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-    
-    // Also attach when auth state changes
-    if (auth) {
-        auth.onAuthStateChanged(() => {
-            setTimeout(attachLinkListeners, 100);
-        });
-    }
 }
 
 // ===== ALSO BLOCK THE YOUTUBE TO MP3 SATELLITE LINK =====

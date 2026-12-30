@@ -3,8 +3,9 @@
 document.addEventListener('DOMContentLoaded', function() {
     console.log('YouTube Transcript Generator loaded');
     
-    // 🔑 YOUR RAPIDAPI KEY (same as your MP3 tool)
-    const RAPIDAPI_KEY = '4b36c31694msh1cdcec0b31dc05bp11f6f8jsn9c48a958e28f';
+    // Route RapidAPI requests through a backend proxy (e.g. Cloudflare Worker secret)
+    // so your API key is never exposed in public client-side JS.
+    const TRANSCRIPT_PROXY_URL = 'https://proxy.toolsnova-official.workers.dev/api/yt-transcript';
     const RAPIDAPI_HOST = 'youtube-transcript3.p.rapidapi.com';
     
     // DOM elements
@@ -99,17 +100,22 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
-    // Fetch transcript using RapidAPI
+    // Fetch transcript via server-side proxy
     async function fetchTranscript(videoId) {
-        const url = `https://${RAPIDAPI_HOST}/api/transcript?videoId=${videoId}`;
+        if (!TRANSCRIPT_PROXY_URL) {
+            throw new Error('Transcript service is temporarily unavailable while we update the API.');
+        }
+        const url = `${TRANSCRIPT_PROXY_URL}?videoId=${encodeURIComponent(videoId)}`;
         
         try {
-            const response = await fetch(url, {
-                headers: {
-                    'x-rapidapi-host': RAPIDAPI_HOST,
-                    'x-rapidapi-key': RAPIDAPI_KEY
-                }
-            });
+            const response = await fetch(url);
+            
+            if (response.status === 429) {
+                const errData = await response.json().catch(() => ({}));
+                const limitErr = new Error(errData.message || 'Daily transcript limit reached. Please try again later!');
+                limitErr.isRateLimit = true;
+                throw limitErr;
+            }
             
             if (!response.ok) {
                 throw new Error(`API error: ${response.status}`);
@@ -172,21 +178,28 @@ document.addEventListener('DOMContentLoaded', function() {
             let transcriptHTML = '';
             let fullText = '';
             
+            // Helper to escape HTML safely
+            const escapeHtml = (str) => String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+
             if (Array.isArray(transcriptData)) {
                 // Format with timestamps
                 transcriptHTML = transcriptData.map(item => {
                     const text = item.text || '';
                     fullText += text + ' ';
                     const time = item.offset || 0;
-                    return `<p><span class="timestamp">[${formatTime(time)}]</span> ${text}</p>`;
+                    return `<p><span class="timestamp">[${formatTime(time)}]</span> ${escapeHtml(text)}</p>`;
                 }).join('');
             } else if (typeof transcriptData === 'object') {
                 // Try different object formats
                 fullText = JSON.stringify(transcriptData);
-                transcriptHTML = `<p>${fullText}</p>`;
+                transcriptHTML = `<p>${escapeHtml(fullText)}</p>`;
             } else {
                 fullText = String(transcriptData);
-                transcriptHTML = `<p>${fullText}</p>`;
+                transcriptHTML = `<p>${escapeHtml(fullText)}</p>`;
             }
             
             // Calculate stats
@@ -208,6 +221,11 @@ document.addEventListener('DOMContentLoaded', function() {
         } catch (error) {
             console.error('Process error:', error);
             loading.style.display = 'none';
+            
+            if (error.isRateLimit || error.message.includes('temporarily unavailable')) {
+                showError(error.message);
+                return;
+            }
             
             // Still show video info
             const videoInfo = await getVideoInfo(videoId);

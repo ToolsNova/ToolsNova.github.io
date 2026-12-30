@@ -8,7 +8,6 @@ ToolsNova is a collection of professional web tools built with HTML, CSS, and Ja
 ## ✨ Features
 
 - ✅ **20+ Free Tools** - Age calculator, discount calculator, BMI calculator, QR generator, currency converter, and more coming soon
-- ✅ **AI Assistant** - Chat with AI, analyze files, generate code (powered by Groq API)
 - ✅ **User Authentication** - Sign up/login with Firebase (optional, for unlimited use)
 - ✅ **Guest Mode** - 3 free uses without signing up
 - ✅ **Dark Mode** - Toggle between light and dark themes
@@ -33,7 +32,6 @@ ToolsNova is a collection of professional web tools built with HTML, CSS, and Ja
 - QR Code Generator
 
 ### 🤖 AI Tools
-- AI Assistant (Chat + File Analysis)
 - Background Remover
 - AI Content Detector
 - AI Grammar Checker

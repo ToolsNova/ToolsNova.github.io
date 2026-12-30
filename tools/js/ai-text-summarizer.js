@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const sampleBtns = document.querySelectorAll('.sample-btn');
     
     // 🔥 YOUR CLOUDFLARE WORKER URL
-    const WORKER_URL = 'https://proxy.toolsnova.workers.dev';
+    const WORKER_URL = 'https://proxy.toolsnova-official.workers.dev/api/ai';
     
     const samples = {
         article: `Climate change is one of the most pressing issues facing our planet today. Rising global temperatures, caused primarily by human activities such as burning fossil fuels and deforestation, are leading to a cascade of environmental impacts. These include more frequent and severe weather events like hurricanes, droughts, and floods; rising sea levels that threaten coastal communities; and disruptions to ecosystems and biodiversity. The scientific consensus is clear: urgent action is needed to reduce greenhouse gas emissions and transition to sustainable energy sources. International agreements like the Paris Agreement aim to unite countries in this effort, but implementation remains a challenge.`,
@@ -124,7 +124,10 @@ document.addEventListener('DOMContentLoaded', function() {
             
             const data = await response.json();
             
-            if (data.success) {
+            if (response.status === 429) {
+                loading.style.display = 'none';
+                showError(data.message || 'Daily AI limit reached. Please try again tomorrow!');
+            } else if (data.success) {
                 let summary = data.result;
                 const summaryWordCount = countWords(summary);
                 const reduction = Math.round(((originalWordCount - summaryWordCount) / originalWordCount) * 100);

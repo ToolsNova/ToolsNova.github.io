@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const tabBtns = document.querySelectorAll('.tab-btn');
     
     // 🔥 YOUR CLOUDFLARE WORKER URL
-    const WORKER_URL = 'https://proxy.toolsnova.workers.dev';
+    const WORKER_URL = 'https://proxy.toolsnova-official.workers.dev/api/ai';
     
     // Sample texts
     const samples = {
@@ -157,7 +157,10 @@ document.addEventListener('DOMContentLoaded', function() {
             
             const data = await response.json();
             
-            if (data.success) {
+            if (response.status === 429) {
+                loading.style.display = 'none';
+                showError(data.message || 'Daily AI limit reached. Please try again tomorrow!');
+            } else if (data.success) {
                 const corrected = data.result;
                 
                 correctedText.textContent = corrected;

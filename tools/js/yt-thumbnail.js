@@ -1,7 +1,4 @@
-// ===== YOUTUBE THUMBNAIL DOWNLOADER - WITH API INTEGRATION =====
-
-// Your API endpoint
-const THUMBNAIL_API_URL = 'https://toolsnova-api.onrender.com';
+// ===== YOUTUBE THUMBNAIL DOWNLOADER - DIRECT CLIENT-SIDE (NO BACKEND NEEDED) =====
 
 document.addEventListener('DOMContentLoaded', function() {
     console.log('YouTube Thumbnail Downloader loaded');
@@ -29,7 +26,8 @@ document.addEventListener('DOMContentLoaded', function() {
             /(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?/]+)/,
             /youtube\.com\/embed\/([^/?]+)/,
             /youtube\.com\/v\/([^/?]+)/,
-            /youtube\.com\/shorts\/([^/?]+)/
+            /youtube\.com\/shorts\/([^/?]+)/,
+            /youtube\.com\/live\/([^/?]+)/
         ];
         
         for (let pattern of patterns) {
@@ -44,53 +42,26 @@ document.addEventListener('DOMContentLoaded', function() {
         return extractVideoId(url) !== null;
     }
     
-    // Generate thumbnail URLs using your API
-    async function getThumbnailUrlsFromApi(videoId) {
-        try {
-            // Use your API to get all thumbnails
-            const response = await fetch(`${THUMBNAIL_API_URL}/api/thumbnail/all?url=https://youtu.be/${videoId}`);
-            const data = await response.json();
-            
-            if (data.success) {
-                // Convert API response to our format
-                const thumbnails = [];
-                for (const [key, thumb] of Object.entries(data.thumbnails)) {
-                    const qualityInfo = qualities.find(q => q.key === key);
-                    if (qualityInfo && thumb.url) {
-                        thumbnails.push({
-                            name: qualityInfo.name,
-                            key: key,
-                            resolution: qualityInfo.resolution,
-                            description: qualityInfo.description,
-                            url: thumb.url,
-                            exists: true // API only returns existing thumbnails
-                        });
-                    }
-                }
-                return thumbnails;
-            }
-            return [];
-        } catch (error) {
-            console.error('API error:', error);
-            // Fallback to direct URL generation if API fails
-            return getFallbackThumbnailUrls(videoId);
-        }
-    }
-    
-    // Fallback method (direct URL generation without API)
-    function getFallbackThumbnailUrls(videoId) {
+    // Build direct YouTube thumbnail URLs locally (instant, no sleeping Render server)
+    function getDirectThumbnailUrls(videoId) {
         return qualities.map(q => ({
             ...q,
             url: `https://img.youtube.com/vi/${videoId}/${q.key}.jpg`,
-            exists: true // We'll check existence later
+            exists: true
         }));
     }
     
-    // Check if thumbnail exists (by trying to load it)
+    // Check if thumbnail exists (YouTube returns a 120x90 gray placeholder for missing HD thumbs)
     function checkThumbnailExists(url) {
         return new Promise((resolve) => {
             const img = new Image();
-            img.onload = () => resolve(true);
+            img.onload = () => {
+                if (url.endsWith('/default.jpg')) {
+                    resolve(true);
+                } else {
+                    resolve(img.naturalWidth > 120);
+                }
+            };
             img.onerror = () => resolve(false);
             img.src = url;
         });
@@ -116,14 +87,9 @@ document.addEventListener('DOMContentLoaded', function() {
         errorMessage.style.display = 'none';
         
         try {
-            // Get thumbnails from API
-            let thumbnails = await getThumbnailUrlsFromApi(videoId);
-            
-            // If no thumbnails from API, try fallback with verification
-            if (thumbnails.length === 0) {
-                thumbnails = getFallbackThumbnailUrls(videoId);
-                thumbnails = await verifyExistingThumbnails(thumbnails);
-            }
+            // Generate and verify YouTube thumbnail URLs directly in the browser
+            let thumbnails = getDirectThumbnailUrls(videoId);
+            thumbnails = await verifyExistingThumbnails(thumbnails);
             
             // Hide loading
             loading.style.display = 'none';

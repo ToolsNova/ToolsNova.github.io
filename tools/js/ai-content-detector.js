@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const sampleBtns = document.querySelectorAll('.sample-btn');
     
     // 🔥 YOUR CLOUDFLARE WORKER URL
-    const WORKER_URL = 'https://proxy.toolsnova.workers.dev';
+    const WORKER_URL = 'https://proxy.toolsnova-official.workers.dev/api/ai';
     
     const samples = {
         ai: `The rapid advancement of artificial intelligence has precipitated a paradigm shift across multiple sectors of the global economy. This transformative technology, characterized by its ability to simulate human cognitive functions, is poised to revolutionize industries ranging from healthcare to finance.`,
@@ -143,7 +143,10 @@ document.addEventListener('DOMContentLoaded', function() {
             
             const data = await response.json();
             
-            if (data.success) {
+            if (response.status === 429) {
+                loading.style.display = 'none';
+                showError(data.message || 'Daily AI limit reached. Please try again tomorrow!');
+            } else if (data.success) {
                 const detection = data.result;
                 const parsed = parseResponse(detection);
                 
