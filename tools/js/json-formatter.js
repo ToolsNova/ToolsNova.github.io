@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const sampleJson = {
         "name": "ToolsNova",
         "version": "1.0.0",
-        "description": "Your universe of professional web tools",
+        "description": "Your universe of Instant Online tools",
         "features": [
             "JSON Formatter",
             "Image Editor",
