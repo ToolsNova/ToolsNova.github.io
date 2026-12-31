@@ -3936,12 +3936,20 @@ body.sidebar-collapsed .navbar {
 }
 
 .mobile-menu-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 9px;
-    font-size: 1.05rem;
-    background: transparent;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    background: var(--bg-primary);
     border: 1px solid var(--border);
+    color: var(--text-primary);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.dark-mode .mobile-menu-btn {
+    background: #1e293b;
+    border-color: rgba(148, 163, 184, 0.25);
+    color: #f8fafc;
 }
 
 /* ===== MINIMAL MODERN FOOTER ===== */
