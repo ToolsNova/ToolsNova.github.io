@@ -63,6 +63,11 @@
 <meta name="msapplication-TileColor" content="#3b82f6">
 <meta name="msapplication-TileImage" content="/assets/favicon/android-chrome-192x192.png">
 
+<!-- Google Fonts (Inter) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
@@ -123,7 +128,16 @@
                 <!-- Search Bar -->
                 <div class="search-wrapper">
                     <i class="fas fa-search search-icon"></i>
-                    <input type="text" class="search-input" id="mainSearchInput" placeholder="Search tools..." autocomplete="off">
+                    <input type="text" class="search-input" id="mainSearchInput" placeholder="Search tools (e.g. yt mp3, remove bg, json)..." autocomplete="off">
+                </div>
+
+                <!-- Quick Search Chips -->
+                <div class="quick-search-chips" aria-label="Popular searches">
+                    <button type="button" class="quick-chip" data-query="youtube">YouTube</button>
+                    <button type="button" class="quick-chip" data-query="remove bg">Remove BG</button>
+                    <button type="button" class="quick-chip" data-query="qr">QR Code</button>
+                    <button type="button" class="quick-chip" data-query="json">JSON</button>
+                    <button type="button" class="quick-chip" data-query="currency">Currency</button>
                 </div>
 
                 <!-- Usage Counter (only show for guests) -->
@@ -164,18 +178,6 @@
         </div>
     </section>
 
-    <!-- Ad Section 1 -->
-    <div class="ad-container">
-        <div class="container">
-            <div class="ad-banner">
-                <p>Advertisement</p>
-                <div class="ad-placeholder">
-                    <i class="fas fa-ad"></i>
-                    <span>Ad Placeholder</span>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Categories Section -->
     <section class="categories-section">
@@ -268,18 +270,6 @@
         </div>
     </section>
     
-    <!-- Ad Section 2 -->
-    <div class="ad-container">
-        <div class="container">
-            <div class="ad-banner">
-                <p>Advertisement</p>
-                <div class="ad-placeholder">
-                    <i class="fas fa-ad"></i>
-                    <span>Ad Placeholder</span>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Footer -->
     <footer class="footer">
@@ -335,8 +325,8 @@
     
     <!-- Custom JavaScript -->
     <script src="./js/script.js"></script>
-<!-- Monetag Clean Ads - Push + In-Page + Direct Link -->
 
+<!-- Monetag Clean Ads - Push + In-Page + Direct Link -->
 <script>(function(s){s.dataset.zone='10792811',s.src='https://izcle.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </body>
 </html>

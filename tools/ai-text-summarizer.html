@@ -91,63 +91,61 @@
         </div>
     </nav>
 
-            <!-- Ad Section 1 - Top Banner -->
-            <div class="ad-container">
-                <div class="container">
-                    <div class="ad-banner">
-                        <p>Advertisement</p>
-                        <div class="ad-placeholder">
-                            <i class="fas fa-ad"></i>
-                            <span>Ad Placeholder</span>
-                        </div>
+
+    <!-- Tool Container -->
+    <div class="tool-container ai-studio">
+        <div class="tool-header">
+            <h1><i class="fas fa-compress-alt" style="color: #3b82f6;"></i> AI Text Summarizer</h1>
+            <p>Turn long articles, notes, and documents into crisp summaries and key takeaways</p>
+        </div>
+
+        <!-- Input Card -->
+        <div class="ai-card">
+            <div class="ai-editor-toolbar">
+                <label for="textInput" class="ai-editor-label"><i class="fas fa-pen-to-square" style="color: #3b82f6;"></i> Text to Summarize</label>
+                <div class="ai-mini-actions">
+                    <button type="button" class="ai-ghost-btn" id="pasteBtn"><i class="fas fa-paste"></i> Paste</button>
+                    <button type="button" class="ai-ghost-btn" id="clearInputBtn"><i class="fas fa-trash-can"></i> Clear</button>
+                </div>
+            </div>
+
+            <textarea id="textInput" class="ai-textarea" placeholder="Paste your article, research paper, or long notes here (minimum 100 characters)..."></textarea>
+
+            <div class="ai-meta-bar">
+                <span><strong id="wordCount">0</strong> words · <span id="charCount">0</span> chars · <span id="readTimeEst">0 min read</span></span>
+                <span class="ai-limit-pill" id="limitPill">0 / 6,000</span>
+            </div>
+
+            <div class="ai-controls-row">
+                <div class="ai-control-group">
+                    <span class="ai-control-label">Length</span>
+                    <div class="ai-segmented" role="group" aria-label="Summary length">
+                        <button type="button" class="ai-seg-btn" data-length="short">Short</button>
+                        <button type="button" class="ai-seg-btn active" data-length="medium">Medium</button>
+                        <button type="button" class="ai-seg-btn" data-length="long">Long</button>
+                    </div>
+                </div>
+                <div class="ai-control-group">
+                    <span class="ai-control-label">Format</span>
+                    <div class="ai-segmented" role="group" aria-label="Summary format">
+                        <button type="button" class="ai-seg-btn active" data-format="paragraph">Paragraph</button>
+                        <button type="button" class="ai-seg-btn" data-format="bullet">Bullet Points</button>
                     </div>
                 </div>
             </div>
 
-    <!-- Tool Container -->
-    <div class="tool-container">
-        <div class="tool-header">
-            <h1><i class="fas fa-compress-alt" style="color: #3b82f6;"></i> AI Text Summarizer</h1>
-            <p>Summarize long articles, documents, and text instantly with AI</p>
-        </div>
-
-        <!-- Input Card -->
-        <div class="input-card">
-            <div class="input-group">
-                <label><i class="fas fa-pencil"></i> Enter text to summarize</label>
-                <textarea id="textInput" class="text-input" placeholder="Paste your article, document, or text here..."></textarea>
-                <div class="text-stats">
-                    <span id="charCount">0</span> characters | <span id="wordCount">0</span> words
-                </div>
+            <div class="ai-samples-row">
+                <span class="ai-samples-label">Try example:</span>
+                <button type="button" class="ai-sample-chip" data-sample="article">Climate article</button>
+                <button type="button" class="ai-sample-chip" data-sample="research">Neuroscience study</button>
             </div>
 
-            <div class="summary-settings">
-                <div class="setting-group">
-                    <label>Summary Length:</label>
-                    <select id="lengthSelect" class="setting-select">
-                        <option value="short">Short (1-2 sentences)</option>
-                        <option value="medium" selected>Medium (3-5 sentences)</option>
-                        <option value="long">Long (paragraph)</option>
-                    </select>
-                </div>
-                
-                <div class="setting-group">
-                    <label>Summary Format:</label>
-                    <select id="formatSelect" class="setting-select">
-                        <option value="paragraph" selected>Paragraph</option>
-                        <option value="bullet">Bullet Points</option>
-                    </select>
-                </div>
+            <div class="ai-submit-row">
+                <span class="ai-shortcut-hint">Shortcut: <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+                <button type="button" class="ai-primary-btn" id="summarizeBtn">
+                    <i class="fas fa-wand-magic-sparkles"></i> Summarize Text
+                </button>
             </div>
-
-            <div class="sample-prompts">
-                <button class="sample-btn" data-sample="article">📰 Try Article</button>
-                <button class="sample-btn" data-sample="research">🔬 Try Research</button>
-            </div>
-
-            <button class="summarize-btn" id="summarizeBtn">
-                <i class="fas fa-magic"></i> Summarize Text
-            </button>
         </div>
 
         <!-- Error Message -->
@@ -156,51 +154,51 @@
         <!-- Loading -->
         <div class="loading" id="loading" style="display: none;">
             <div class="spinner"></div>
-            <p>Generating summary...</p>
+            <p>Generating concise summary...</p>
         </div>
 
         <!-- Result Card -->
-        <div class="result-card" id="resultCard" style="display: none;">
-            <div class="summary-header">
-                <h3>Summary</h3>
-                <div class="summary-meta">
-                    <span id="originalWords">0</span> words → <span id="summaryWords">0</span> words
-                    (<span id="reductionPercent">0</span>% reduction)
+        <div class="ai-card" id="resultCard" style="display: none;">
+            <div class="ai-result-header">
+                <h3 class="ai-result-title"><i class="fas fa-circle-check" style="color: #3b82f6;"></i> Your Summary</h3>
+                <span class="ai-limit-pill" id="reductionBadge">0% shorter</span>
+            </div>
+
+            <div class="ai-stat-strip">
+                <div class="ai-stat-box">
+                    <span class="ai-stat-value" id="originalWords">0</span>
+                    <span class="ai-stat-label">Original Words</span>
+                </div>
+                <div class="ai-stat-box">
+                    <span class="ai-stat-value" id="summaryWords">0</span>
+                    <span class="ai-stat-label">Summary Words</span>
+                </div>
+                <div class="ai-stat-box">
+                    <span class="ai-stat-value" id="reductionPercent">0%</span>
+                    <span class="ai-stat-label">Time Saved</span>
                 </div>
             </div>
 
-            <div class="summary-content" id="summaryContent"></div>
+            <div class="ai-output-panel" id="summaryContent"></div>
 
-            <div class="key-points-section" id="keyPointsSection">
-                <h4>Key Points</h4>
-                <ul id="keyPointsList" class="key-points-list"></ul>
-            </div>
-
-            <div class="action-buttons">
-                <button class="copy-btn" id="copyBtn">
+            <div class="ai-action-row">
+                <button type="button" class="ai-action-btn primary" id="copyBtn">
                     <i class="fas fa-copy"></i> Copy Summary
                 </button>
-                <button class="new-btn" id="newBtn">
-                    <i class="fas fa-plus"></i> Summarize New
+                <button type="button" class="ai-action-btn" id="downloadBtn">
+                    <i class="fas fa-download"></i> Download .txt
+                </button>
+                <button type="button" class="ai-action-btn" id="newBtn">
+                    <i class="fas fa-rotate-left"></i> Summarize New
                 </button>
             </div>
         </div>
 
-        <!-- Ad Section 2 -->
-        <div class="ad-container" style="margin-top: 20px;">
-            <div class="ad-banner">
-                <p>Advertisement</p>
-                <div class="ad-placeholder">
-                    <i class="fas fa-ad"></i>
-                    <span>Ad Placeholder</span>
-                </div>
-            </div>
-        </div>
 
         <!-- Info Section -->
         <div class="info-section">
             <h3>About This Tool</h3>
-            <p>AI-powered text summarizer that creates concise, accurate summaries of any text. Perfect for articles, research papers, and long documents [citation:3].</p>
+            <p>AI-powered text summarizer that creates concise, accurate summaries of any text. Perfect for articles, research papers, and long documents.</p>
             <br>
             <h3>Features</h3>
             <ul>
@@ -240,7 +238,7 @@
                         <i class="fas fa-border-all"></i>
                     </div>
                     <h3>All Tools</h3>
-                    <p>Explore 25+ free web tools</p>
+                    <p>Explore 24 free web tools</p>
                 </a>
             </div>
         </div>

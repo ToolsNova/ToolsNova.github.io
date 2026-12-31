@@ -104,44 +104,43 @@
         </div>
     </nav>
 
-        <!-- Ad Section 1 - Top Banner -->
-        <div class="ad-container">
-            <div class="container">
-                <div class="ad-banner">
-                    <p>Advertisement</p>
-                    <div class="ad-placeholder">
-                        <i class="fas fa-ad"></i>
-                        <span>Ad Placeholder</span>
-                    </div>
-                </div>
-            </div>
-        </div>
 
     <!-- Tool Container -->
-    <div class="tool-container">
+    <div class="tool-container ai-studio">
         <div class="tool-header">
             <h1><i class="fas fa-robot" style="color: #8b5cf6;"></i> AI Content Detector</h1>
-            <p>Check if text was written by AI (ChatGPT, Gemini, Claude) or by humans</p>
+            <p>Combine AI reasoning with real writing-pattern signals to spot AI-generated text</p>
         </div>
 
         <!-- Input Card -->
-        <div class="input-card">
-            <div class="input-group">
-                <label><i class="fas fa-pencil"></i> Enter text to analyze</label>
-                <textarea id="textInput" class="text-input" placeholder="Paste your text here (minimum 50 characters)..."></textarea>
-                <div class="text-stats">
-                    <span id="charCount">0</span> characters | <span id="wordCount">0</span> words
+        <div class="ai-card">
+            <div class="ai-editor-toolbar">
+                <label for="textInput" class="ai-editor-label"><i class="fas fa-pen-to-square" style="color: #8b5cf6;"></i> Text to Analyze</label>
+                <div class="ai-mini-actions">
+                    <button type="button" class="ai-ghost-btn" id="pasteBtn"><i class="fas fa-paste"></i> Paste</button>
+                    <button type="button" class="ai-ghost-btn" id="clearInputBtn"><i class="fas fa-trash-can"></i> Clear</button>
                 </div>
             </div>
 
-            <div class="sample-prompts">
-                <button class="sample-btn" data-sample="ai">📝 Try AI Sample</button>
-                <button class="sample-btn" data-sample="human">👤 Try Human Sample</button>
+            <textarea id="textInput" class="ai-textarea" placeholder="Paste an article, essay, or paragraph here (at least 50 characters)..."></textarea>
+
+            <div class="ai-meta-bar">
+                <span><strong id="wordCount">0</strong> words · <span id="charCount">0</span> chars · <span id="sentenceCount">0</span> sentences</span>
+                <span class="ai-limit-pill" id="limitPill">0 / 6,000</span>
             </div>
 
-            <button class="analyze-btn" id="analyzeBtn">
-                <i class="fas fa-search"></i> Analyze Content
-            </button>
+            <div class="ai-samples-row">
+                <span class="ai-samples-label">Try example:</span>
+                <button type="button" class="ai-sample-chip" data-sample="ai">AI-style text</button>
+                <button type="button" class="ai-sample-chip" data-sample="human">Human-style text</button>
+            </div>
+
+            <div class="ai-submit-row">
+                <span class="ai-shortcut-hint">Shortcut: <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+                <button type="button" class="ai-primary-btn violet" id="analyzeBtn">
+                    <i class="fas fa-magnifying-glass"></i> Analyze Content
+                </button>
+            </div>
         </div>
 
         <!-- Error Message -->
@@ -150,55 +149,79 @@
         <!-- Loading -->
         <div class="loading" id="loading" style="display: none;">
             <div class="spinner"></div>
-            <p>Analyzing text...</p>
+            <p>Analyzing writing patterns &amp; AI signals...</p>
         </div>
 
         <!-- Result Card -->
-        <div class="result-card" id="resultCard" style="display: none;">
-            <h3>Analysis Results</h3>
-            
-            <div class="score-container">
-                <div class="score-circle">
-                    <div class="score-value" id="aiScore">0%</div>
-                    <div class="score-label">AI Probability</div>
+        <div class="ai-card" id="resultCard" style="display: none;">
+            <div class="ai-verdict-banner" id="verdictBanner">
+                <div>
+                    <div class="ai-result-title" id="verdictTitle">Analysis Complete</div>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 2px;" id="verdictSubtitle">Combined AI model &amp; linguistic analysis</div>
                 </div>
-                <div class="score-circle human">
-                    <div class="score-value" id="humanScore">0%</div>
-                    <div class="score-label">Human Probability</div>
+                <span class="ai-limit-pill" id="confidenceBadge">Medium Confidence</span>
+            </div>
+
+            <div class="ai-prob-bar-wrap">
+                <div class="ai-prob-labels">
+                    <span class="lbl-ai">AI Probability: <span id="aiScore">0%</span></span>
+                    <span class="lbl-human">Human Probability: <span id="humanScore">0%</span></span>
+                </div>
+                <div class="ai-prob-track">
+                    <div class="ai-prob-fill-ai" id="aiBarFill" style="width: 50%;"></div>
+                    <div class="ai-prob-fill-human" id="humanBarFill" style="width: 50%;"></div>
                 </div>
             </div>
 
-            <div class="confidence-badge" id="confidenceBadge">
-                <i class="fas fa-check-circle"></i> High Confidence
+            <div class="ai-stat-strip">
+                <div class="ai-stat-box">
+                    <span class="ai-stat-value" id="metricBurstiness">—</span>
+                    <span class="ai-stat-label">Sentence Variety</span>
+                </div>
+                <div class="ai-stat-box">
+                    <span class="ai-stat-value" id="metricVocab">—</span>
+                    <span class="ai-stat-label">Vocabulary Richness</span>
+                </div>
+                <div class="ai-stat-box">
+                    <span class="ai-stat-value" id="metricAvgSent">—</span>
+                    <span class="ai-stat-label">Avg Words / Sentence</span>
+                </div>
+                <div class="ai-stat-box">
+                    <span class="ai-stat-value" id="metricPhrases">0</span>
+                    <span class="ai-stat-label">Common AI Phrases</span>
+                </div>
             </div>
 
-            <div class="analysis-details" id="analysisDetails">
-                <h4>Detailed Analysis</h4>
-                <div class="analysis-text" id="analysisText"></div>
+            <div class="ai-tabs" role="tablist">
+                <button type="button" class="ai-tab-btn active" data-tab="summary"><i class="fas fa-chart-bar"></i> Breakdown</button>
+                <button type="button" class="ai-tab-btn" data-tab="highlights"><i class="fas fa-highlighter"></i> Flagged Sentences</button>
             </div>
 
-            <div class="key-indicators" id="keyIndicators">
-                <h4>Key Indicators</h4>
-                <ul id="indicatorsList"></ul>
+            <div class="tab-content active" id="summaryTab">
+                <div class="ai-output-panel" id="analysisText" style="margin-bottom: 14px;"></div>
+                <div class="ai-changes-list" id="indicatorsList"></div>
             </div>
 
-            <div class="action-buttons">
-                <button class="new-btn" id="newBtn">
-                    <i class="fas fa-plus"></i> Analyze New Text
+            <div class="tab-content" id="highlightsTab">
+                <div class="ai-output-panel" id="highlightedOutput"></div>
+                <p style="font-size: 0.78rem; color: var(--text-tertiary); margin-top: 8px;">Highlighted sentences contain formal/repetitive phrases commonly seen in AI-generated drafts.</p>
+            </div>
+
+            <div class="ai-action-row">
+                <button type="button" class="ai-action-btn primary" id="copyReportBtn">
+                    <i class="fas fa-copy"></i> Copy Report
                 </button>
+                <button type="button" class="ai-action-btn" id="newBtn">
+                    <i class="fas fa-rotate-left"></i> Analyze New
+                </button>
+            </div>
+
+            <div class="ai-disclaimer">
+                <i class="fas fa-circle-info"></i>
+                <span>AI detectors estimate likelihood — use results alongside human judgment, especially for short or formal text.</span>
             </div>
         </div>
 
-            <!-- Ad Section 2 -->
-            <div class="ad-container" style="margin-top: 20px;">
-                <div class="ad-banner">
-                    <p>Advertisement</p>
-                    <div class="ad-placeholder">
-                        <i class="fas fa-ad"></i>
-                        <span>Ad Placeholder</span>
-                    </div>
-                </div>
-            </div>
 
         <!-- Info Section -->
         <div class="info-section">
@@ -213,11 +236,6 @@
                 <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Works with ChatGPT, Gemini, Claude, and more</li>
                 <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Instant results with detailed analysis</li>
             </ul>
-            
-            <div class="note">
-                <i class="fas fa-info-circle"></i>
-                <span>Guest users get 3 free analyzes. <a href="../signup.html">Sign up</a> for unlimited access!</span>
-            </div>
         </div>
 
         <!-- ===== RELATED TOOLS SECTION ===== -->
@@ -245,7 +263,7 @@
                         <i class="fas fa-border-all"></i>
                     </div>
                     <h3>All Tools</h3>
-                    <p>Explore 25+ free web tools</p>
+                    <p>Explore 24 free web tools</p>
                 </a>
             </div>
         </div>

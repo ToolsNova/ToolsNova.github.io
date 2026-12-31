@@ -401,6 +401,128 @@
             margin-left: auto;
         }
     }
+    /* v1.2 Tools Directory Polish */
+    .tools-header {
+        background:
+            radial-gradient(60% 60% at 50% 0%, rgba(59, 130, 246, 0.12), transparent 70%),
+            linear-gradient(to bottom, var(--bg-secondary), var(--bg-primary));
+        padding: 56px 24px 36px;
+    }
+    .tools-header h1 {
+        font-size: clamp(2rem, 4.2vw, 3rem);
+        letter-spacing: -0.03em;
+        margin-bottom: 12px;
+    }
+    .tools-filter-bar {
+        max-width: 780px;
+        margin: 28px auto 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .tools-search-wrap {
+        position: relative;
+        width: 100%;
+    }
+    .tools-search-wrap i {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-tertiary);
+        pointer-events: none;
+    }
+    .tools-search-input {
+        width: 100%;
+        padding: 14px 18px 14px 46px;
+        border-radius: 14px;
+        border: 1.5px solid var(--border);
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        font-size: 0.98rem;
+        font-family: inherit;
+        outline: none;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.2s ease;
+    }
+    .tools-search-input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+    }
+    .tools-filter-pills {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+    .filter-pill {
+        border: 1px solid var(--border);
+        background: var(--bg-primary);
+        color: var(--text-secondary);
+        padding: 7px 15px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        font-family: inherit;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .filter-pill:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+    }
+    .filter-pill.active {
+        background: linear-gradient(135deg, var(--primary), #6366f1);
+        color: #fff;
+        border-color: transparent;
+        box-shadow: 0 4px 12px -2px rgba(59, 130, 246, 0.35);
+    }
+    .category-block {
+        scroll-margin-top: 90px;
+    }
+    .tools-stack-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        border-radius: 22px;
+        padding: 18px;
+    }
+    .tool-item-row {
+        border-radius: 14px;
+        padding: 14px 16px;
+        border: 1px solid var(--border);
+        transition: all 0.2s ease;
+    }
+    .tool-item-row:hover {
+        transform: translateY(-2px);
+        border-color: rgba(59, 130, 246, 0.45);
+        box-shadow: var(--shadow);
+    }
+    .tools-empty-state {
+        display: none;
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--text-secondary);
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    .tools-empty-state i {
+        font-size: 2.5rem;
+        opacity: 0.45;
+        margin-bottom: 14px;
+    }
+    @media (max-width: 768px) {
+        .categories-stacked {
+            padding: 32px 16px;
+        }
+        .tools-stack-list {
+            grid-template-columns: 1fr;
+            padding: 12px;
+        }
+        .tools-header {
+            padding: 40px 18px 28px;
+        }
+    }
 </style>
 </head>
 <body>
@@ -440,7 +562,21 @@
 
     <section class="tools-header">
         <h1>All Tools</h1>
-        <p>Explore our collection of 25+ professional web tools across 5 categories</p>
+        <p>Explore our collection of 24 free professional web tools across 5 categories</p>
+        <div class="tools-filter-bar">
+            <div class="tools-search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="toolsFilterInput" class="tools-search-input" placeholder="Filter tools (e.g. youtube, bg, ocr, json, calculator)..." autocomplete="off">
+            </div>
+            <div class="tools-filter-pills" role="tablist" aria-label="Filter by category">
+                <button type="button" class="filter-pill active" data-cat="all">All (24)</button>
+                <button type="button" class="filter-pill" data-cat="media">Media</button>
+                <button type="button" class="filter-pill" data-cat="ai">AI</button>
+                <button type="button" class="filter-pill" data-cat="image">Image</button>
+                <button type="button" class="filter-pill" data-cat="code">Code</button>
+                <button type="button" class="filter-pill" data-cat="calc">Calculators</button>
+            </div>
+        </div>
     </section>
 
     <!-- Stacked layout: Each category heading followed by its tools list -->
@@ -448,7 +584,7 @@
         <div style="max-width: 1200px; margin: 0 auto;">
             
             <!-- Media Tools Block -->
-            <div class="category-block">
+            <div class="category-block" id="media" data-cat="media">
                 <div class="category-heading">
                     <div class="category-heading-icon"><i class="fas fa-video"></i></div>
                     <h2>Media Tools</h2>
@@ -464,7 +600,7 @@
             </div>
 
             <!-- AI Tools Block -->
-            <div class="category-block">
+            <div class="category-block" id="ai" data-cat="ai">
                 <div class="category-heading">
                     <div class="category-heading-icon"><i class="fas fa-robot"></i></div>
                     <h2>AI Tools</h2>
@@ -479,7 +615,7 @@
             </div>
 
             <!-- Image Editor Block -->
-            <div class="category-block">
+            <div class="category-block" id="image" data-cat="image">
                 <div class="category-heading">
                     <div class="category-heading-icon"><i class="fas fa-paint-brush"></i></div>
                     <h2>Image Editor</h2>
@@ -496,7 +632,7 @@
             </div>
 
             <!-- Code Editors Block -->
-            <div class="category-block">
+            <div class="category-block" id="code" data-cat="code">
                 <div class="category-heading">
                     <div class="category-heading-icon"><i class="fas fa-code"></i></div>
                     <h2>Code Editors</h2>
@@ -512,7 +648,7 @@
             </div>
 
             <!-- Calculators Block -->
-            <div class="category-block">
+            <div class="category-block" id="calc" data-cat="calc">
                 <div class="category-heading">
                     <div class="category-heading-icon"><i class="fas fa-calculator"></i></div>
                     <h2>Calculators</h2>
@@ -524,6 +660,11 @@
                     <a href="./tools/bmi-calculator.html" class="tool-item-row"><div class="tool-item-left"><div class="tool-icon-sm calc"><i class="fas fa-weight-scale"></i></div><span class="tool-name">BMI Calculator</span></div><span></span></a>
                 </div>
                 <div class="category-footer-stats"><i class="fas fa-calculator"></i> 4 tools</div>
+            </div>
+            <div class="tools-empty-state" id="toolsEmptyState">
+                <i class="fas fa-search"></i>
+                <h3>No matching tools</h3>
+                <p>Try a simpler term like <strong>yt</strong>, <strong>image</strong>, <strong>ai</strong>, or <strong>json</strong>.</p>
             </div>
         </div>
     </section>
@@ -623,6 +764,96 @@
                     }
                 }
             });
+
+            // Live search + category filter pills for Tools directory
+            const filterInput = document.getElementById('toolsFilterInput');
+            const pills = document.querySelectorAll('.filter-pill');
+            const blocks = document.querySelectorAll('.category-block');
+            const emptyState = document.getElementById('toolsEmptyState');
+            let activeCat = 'all';
+
+            function applyToolsFilter() {
+                const raw = (filterInput ? filterInput.value : '').toLowerCase().trim();
+                const tokens = raw.split(/\s+/).filter(Boolean);
+                let visibleTotal = 0;
+
+                blocks.forEach(block => {
+                    const cat = block.getAttribute('data-cat');
+                    const catMatches = activeCat === 'all' || cat === activeCat;
+                    const rows = block.querySelectorAll('.tool-item-row');
+                    let blockVisible = 0;
+
+                    rows.forEach(row => {
+                        const text = (row.textContent + ' ' + (row.getAttribute('href') || '') + ' ' + cat).toLowerCase()
+                            .replace(/[-_/]/g, ' ');
+                        const matches = catMatches && tokens.every(tok => {
+                            if (tok === 'yt') return text.includes('youtube') || text.includes('yt');
+                            if (tok === 'bg') return text.includes('background');
+                            if (tok === 'py') return text.includes('python');
+                            if (tok === 'js') return text.includes('javascript') || text.includes('live editor');
+                            if (tok === 'pic' || tok === 'photo') return text.includes('image') || text.includes('screenshot');
+                            return text.includes(tok);
+                        });
+                        row.style.display = matches ? '' : 'none';
+                        if (matches) { blockVisible++; visibleTotal++; }
+                    });
+
+                    block.style.display = blockVisible > 0 ? '' : 'none';
+                });
+
+                if (emptyState) emptyState.style.display = visibleTotal === 0 ? 'block' : 'none';
+            }
+
+            if (filterInput) {
+                filterInput.addEventListener('input', applyToolsFilter);
+                filterInput.addEventListener('keydown', e => {
+                    if (e.key === 'Escape') {
+                        filterInput.value = '';
+                        applyToolsFilter();
+                    }
+                });
+            }
+
+            pills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    pills.forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    activeCat = pill.getAttribute('data-cat') || 'all';
+                    applyToolsFilter();
+                });
+            });
+
+            // Sync category pill + clear search + scroll when navigating via hash (#media, #ai, etc.)
+            const validCats = ['media', 'ai', 'image', 'code', 'calc'];
+            function activateCategoryFromHash(hashValue) {
+                const hashCat = (hashValue !== undefined ? hashValue : window.location.hash).replace('#', '');
+                if (!validCats.includes(hashCat)) return;
+                if (filterInput) filterInput.value = '';
+                activeCat = hashCat;
+                pills.forEach(p => {
+                    p.classList.toggle('active', p.getAttribute('data-cat') === hashCat);
+                });
+                applyToolsFilter();
+                const target = document.getElementById(hashCat);
+                if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+            }
+
+            window.addEventListener('hashchange', () => activateCategoryFromHash());
+
+            // Also handle clicking a sidebar/footer/nav link to a category even if it's already the current hash
+            document.addEventListener('click', (e) => {
+                const link = e.target.closest('a[href*="tools.html#"]');
+                if (!link) return;
+                const hashPart = link.getAttribute('href').split('#')[1];
+                if (hashPart && validCats.includes(hashPart)) {
+                    activateCategoryFromHash(hashPart);
+                }
+            });
+
+            // Handle initial page load with a hash
+            if (window.location.hash) {
+                activateCategoryFromHash(window.location.hash);
+            }
         })();
     </script>
 </body>

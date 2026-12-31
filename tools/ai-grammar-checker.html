@@ -100,30 +100,42 @@
     </nav>
 
     <!-- Tool Container -->
-    <div class="tool-container">
+    <div class="tool-container ai-studio">
         <div class="tool-header">
             <h1><i class="fas fa-spell-check" style="color: #10b981;"></i> AI Grammar Checker</h1>
-            <p>Fix grammar, spelling, and style issues instantly with AI</p>
+            <p>Fix grammar, spelling, punctuation, and clarity with visual change highlighting</p>
         </div>
 
         <!-- Input Card -->
-        <div class="input-card">
-            <div class="input-group">
-                <label><i class="fas fa-pencil"></i> Enter text to check</label>
-                <textarea id="textInput" class="text-input" placeholder="Type or paste your text here..."></textarea>
-                <div class="text-stats">
-                    <span id="charCount">0</span> characters | <span id="wordCount">0</span> words
+        <div class="ai-card">
+            <div class="ai-editor-toolbar">
+                <label for="textInput" class="ai-editor-label"><i class="fas fa-pen-to-square" style="color: #10b981;"></i> Your Text</label>
+                <div class="ai-mini-actions">
+                    <button type="button" class="ai-ghost-btn" id="pasteBtn"><i class="fas fa-paste"></i> Paste</button>
+                    <button type="button" class="ai-ghost-btn" id="clearInputBtn"><i class="fas fa-trash-can"></i> Clear</button>
                 </div>
             </div>
 
-            <div class="sample-prompts">
-                <button class="sample-btn" data-sample="grammar">📝 Try with errors</button>
-                <button class="sample-btn" data-sample="clean">✨ Clean example</button>
+            <textarea id="textInput" class="ai-textarea" placeholder="Type or paste your paragraph, email, or essay here..."></textarea>
+
+            <div class="ai-meta-bar">
+                <span><strong id="wordCount">0</strong> words · <span id="charCount">0</span> chars · <span id="sentenceCount">0</span> sentences</span>
+                <span class="ai-limit-pill" id="limitPill">0 / 6,000</span>
             </div>
 
-            <button class="check-btn" id="checkBtn">
-                <i class="fas fa-check-double"></i> Check Grammar
-            </button>
+            <div class="ai-samples-row">
+                <span class="ai-samples-label">Try example:</span>
+                <button type="button" class="ai-sample-chip" data-sample="grammar">With errors</button>
+                <button type="button" class="ai-sample-chip" data-sample="email">Casual email</button>
+                <button type="button" class="ai-sample-chip" data-sample="clean">Clean text</button>
+            </div>
+
+            <div class="ai-submit-row">
+                <span class="ai-shortcut-hint">Shortcut: <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+                <button type="button" class="ai-primary-btn emerald" id="checkBtn">
+                    <i class="fas fa-check-double"></i> Check Grammar
+                </button>
+            </div>
         </div>
 
         <!-- Error Message -->
@@ -132,39 +144,62 @@
         <!-- Loading -->
         <div class="loading" id="loading" style="display: none;">
             <div class="spinner"></div>
-            <p>Analyzing grammar...</p>
+            <p>Checking grammar &amp; highlighting changes...</p>
         </div>
 
         <!-- Result Card -->
-        <div class="result-card" id="resultCard" style="display: none;">
-            <div class="result-tabs">
-                <button class="tab-btn active" data-tab="corrected">✅ Corrected</button>
-                <button class="tab-btn" data-tab="explanation">📋 Explanation</button>
-                <button class="tab-btn" data-tab="original">📄 Original</button>
+        <div class="ai-card" id="resultCard" style="display: none;">
+            <div class="ai-result-header">
+                <h3 class="ai-result-title"><i class="fas fa-circle-check" style="color: #10b981;"></i> Review Results</h3>
+                <span class="ai-limit-pill" id="statusPill">Checked</span>
             </div>
 
-            <div class="tab-content active" id="correctedTab">
-                <div class="corrected-text" id="correctedText"></div>
-                <div class="stats-summary">
-                    <span id="issuesFixed">0</span> issues fixed · 
-                    <span id="suggestionCount">0</span> suggestions
+            <div class="ai-stat-strip">
+                <div class="ai-stat-box">
+                    <span class="ai-stat-value" id="issuesFixed">0</span>
+                    <span class="ai-stat-label">Changes Found</span>
+                </div>
+                <div class="ai-stat-box">
+                    <span class="ai-stat-value" id="correctedWordCount">0</span>
+                    <span class="ai-stat-label">Output Words</span>
+                </div>
+                <div class="ai-stat-box">
+                    <span class="ai-stat-value" id="suggestionCount">0</span>
+                    <span class="ai-stat-label">Readability Score</span>
                 </div>
             </div>
 
-            <div class="tab-content" id="explanationTab">
-                <div class="explanation-list" id="explanationList"></div>
+            <div class="ai-tabs" role="tablist">
+                <button type="button" class="ai-tab-btn active" data-tab="changes"><i class="fas fa-code-compare"></i> Changes</button>
+                <button type="button" class="ai-tab-btn" data-tab="corrected"><i class="fas fa-check"></i> Corrected</button>
+                <button type="button" class="ai-tab-btn" data-tab="original"><i class="fas fa-file-lines"></i> Original</button>
+            </div>
+
+            <div class="tab-content active" id="changesTab">
+                <div class="ai-output-panel" id="diffOutput"></div>
+                <div class="ai-changes-list" id="explanationList"></div>
+            </div>
+
+            <div class="tab-content" id="correctedTab">
+                <div class="ai-output-panel" id="correctedText"></div>
             </div>
 
             <div class="tab-content" id="originalTab">
-                <div class="original-text" id="originalText"></div>
+                <div class="ai-output-panel" id="originalText"></div>
             </div>
 
-            <div class="action-buttons">
-                <button class="copy-btn" id="copyBtn">
+            <div class="ai-action-row">
+                <button type="button" class="ai-action-btn primary" id="copyBtn">
                     <i class="fas fa-copy"></i> Copy Corrected
                 </button>
-                <button class="new-btn" id="newBtn">
-                    <i class="fas fa-plus"></i> Check New Text
+                <button type="button" class="ai-action-btn" id="applyBtn">
+                    <i class="fas fa-arrow-up"></i> Use as Input
+                </button>
+                <button type="button" class="ai-action-btn" id="downloadBtn">
+                    <i class="fas fa-download"></i> Download .txt
+                </button>
+                <button type="button" class="ai-action-btn" id="newBtn">
+                    <i class="fas fa-rotate-left"></i> Check New
                 </button>
             </div>
         </div>
@@ -216,7 +251,7 @@
                     <i class="fas fa-border-all"></i>
                 </div>
                 <h3>All Tools</h3>
-                <p>Explore 25+ free web tools</p>
+                <p>Explore 24 free web tools</p>
             </a>
         </div>
     </div>

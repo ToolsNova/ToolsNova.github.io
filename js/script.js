@@ -99,23 +99,22 @@ const tools = [
     { id: 25, name: "BMI Calculator", desc: "Calculate Body Mass Index", icon: "fa-solid fa-weight-scale", cat: "calc", popular: false, url: "tools/bmi-calculator.html", keywords: "bmi body mass index weight height health fitness calculator calc" }
 ];
 
-// ===== DISPLAY TOOLS =====
+// ===== DISPLAY TOOLS (whole card clickable + category accent) =====
 function displayTools(grid, items) {
     if (!grid) return;
     let html = '';
     for (let i = 0; i < items.length; i++) {
+        const t = items[i];
         html += `
-            <div class="tool-card">
-                <div class="tool-icon"><i class="${items[i].icon}"></i></div>
-                <h3>${items[i].name}</h3>
-                <p>${items[i].desc}</p>
+            <a href="${t.url}" class="tool-card tool-link cat-${t.cat}" onclick="return handleToolClick(event, ${t.id})">
+                <div class="tool-icon"><i class="${t.icon}"></i></div>
+                <h3>${t.name}</h3>
+                <p>${t.desc}</p>
                 <div class="tool-meta">
-                    <span class="tool-category">${items[i].cat}</span>
-                    <a href="${items[i].url}" class="tool-link" onclick="return handleToolClick(event, ${items[i].id})">
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+                    <span class="tool-category">${t.cat}</span>
+                    <span class="tool-arrow"><i class="fa-solid fa-arrow-right"></i></span>
                 </div>
-            </div>
+            </a>
         `;
     }
     grid.innerHTML = html;
@@ -617,18 +616,42 @@ if (clearBtn) {
     };
 }
 
-// ===== DARK MODE =====
+// Quick search chips on homepage
+document.querySelectorAll('.quick-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+        const q = chip.getAttribute('data-query') || '';
+        if (searchInput) {
+            searchInput.value = q;
+            runToolSearch(q);
+            const targetSection = document.getElementById('searchResultsSection');
+            if (targetSection) targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+
+// ===== DARK MODE (unified persistence key across navbar, mobile & sidebar) =====
+function applyDarkMode(isDark) {
+    document.body.classList.toggle('dark-mode', isDark);
+    localStorage.setItem('toolsnova_darkmode', String(isDark));
+    localStorage.setItem('darkMode', String(isDark));
+    const mainIcon = document.querySelector('.theme-toggle i');
+    if (mainIcon) mainIcon.className = isDark ? 'fas fa-sun' : 'far fa-moon';
+    const desktopBtn = document.getElementById('desktopDarkToggle');
+    if (desktopBtn) desktopBtn.innerHTML = isDark ? '<i class="fas fa-sun"></i><span>Light Mode</span>' : '<i class="fas fa-moon"></i><span>Dark Mode</span>';
+    const mobileBtnToggle = document.getElementById('mobileDarkToggle');
+    if (mobileBtnToggle) mobileBtnToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light Mode' : '<i class="fas fa-moon"></i> Dark Mode';
+}
+
+const savedDark = localStorage.getItem('toolsnova_darkmode');
+const legacyDark = localStorage.getItem('darkMode');
+if (savedDark === 'true' || (savedDark === null && legacyDark === 'true')) {
+    applyDarkMode(true);
+}
+
 if (themeToggle) {
     themeToggle.onclick = function() {
-        document.body.classList.toggle('dark-mode');
-        const icon = this.querySelector('i');
-        icon.className = document.body.classList.contains('dark-mode') ? 'fas fa-sun' : 'far fa-moon';
-        localStorage.setItem('toolsnova_darkmode', document.body.classList.contains('dark-mode'));
+        applyDarkMode(!document.body.classList.contains('dark-mode'));
     };
-}
-if (localStorage.getItem('toolsnova_darkmode') === 'true') {
-    document.body.classList.add('dark-mode');
-    if (themeToggle) themeToggle.querySelector('i').className = 'fas fa-sun';
 }
 
 // ===== MOBILE MENU =====
@@ -653,46 +676,79 @@ if (mobileBtn) {
             basePath = isInTools ? '../' : './';
         }
         
+        const currentPath = window.location.pathname;
+        const activeHash = currentPath.includes('tools.html') ? window.location.hash.replace('#', '') : '';
+        const isDark = document.body.classList.contains('dark-mode');
+        const isMobileActive = (href) => {
+            if (href === 'index.html' && (currentPath === '/' || currentPath === '/index.html' || currentPath.endsWith('index.html'))) return true;
+            if (href === 'tools.html' && currentPath.includes('tools.html') && !window.location.hash) return true;
+            if (href === 'changelog.html' && currentPath.includes('changelog')) return true;
+            if (href === 'about.html' && currentPath.includes('about')) return true;
+            if (href === 'privacy.html' && currentPath.includes('privacy')) return true;
+            if (href === 'terms.html' && currentPath.includes('terms')) return true;
+            if (href === 'contact.html' && currentPath.includes('contact')) return true;
+            return false;
+        };
+        const userName = user ? user.email.split('@')[0] : '';
+        const userInitial = userName ? userName.charAt(0).toUpperCase() : 'U';
+
         let menuLinks = `
-        <div class="mobile-menu-header">
-        <div class="mobile-menu-logo">
-            <i class="fas fa-star"></i>
-            <span>ToolsNova</span>
-        </div>
-        <button class="mobile-menu-close"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="mobile-menu-links">
-        <a href="${basePath}index.html" class="mobile-link">Home</a>
-        <a href="${basePath}tools.html" class="mobile-link">All Tools</a>
-        <a href="${basePath}changelog.html" class="mobile-link">What's New!</a>
-        <div class="mobile-menu-category-title">For You! 🔥</div>
-        <a href="${basePath}tools.html#media" class="mobile-link">📹 Media Tools</a>
-        <a href="${basePath}tools.html#ai" class="mobile-link">🤖 AI Tools</a>
-        <a href="${basePath}tools.html#image" class="mobile-link">🎨 Image Editor</a>
-        <a href="${basePath}tools.html#code" class="mobile-link">💻 Code Editors</a>
-        <a href="${basePath}tools.html#calc" class="mobile-link">🧮 Calculators</a>
-        <div class="mobile-menu-divider"></div>
-        <a href="${basePath}about.html" class="mobile-link">About</a>
-        <a href="${basePath}privacy.html" class="mobile-link">Privacy</a>
-        <a href="${basePath}terms.html" class="mobile-link">Terms</a>
-        <a href="${basePath}contact.html" class="mobile-link">Contact</a>
-        <div class="mobile-menu-divider"></div>
-        <button class="mobile-link" id="mobileDarkToggle"><i class="fas fa-moon"></i> Dark Mode</button>
-        <div class="mobile-menu-divider"></div>
-        `;
+            <div class="mobile-menu-header">
+                <a href="${basePath}index.html" class="mobile-menu-logo">
+                    <span class="sidebar-logo-mark"><i class="fas fa-star"></i></span>
+                    <span class="sidebar-logo-text">ToolsNova</span>
+                </a>
+                <button type="button" class="mobile-menu-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="mobile-menu-nav">
+                <div class="mobile-menu-section">
+                    <a href="${basePath}index.html" class="mobile-link ${isMobileActive('index.html') ? 'active' : ''}"><i class="fas fa-home"></i><span>Home</span></a>
+                    <a href="${basePath}tools.html" class="mobile-link ${isMobileActive('tools.html') ? 'active' : ''}"><i class="fas fa-border-all"></i><span>All Tools</span></a>
+                    <a href="${basePath}changelog.html" class="mobile-link ${isMobileActive('changelog.html') ? 'active' : ''}"><i class="fas fa-rocket"></i><span>What's New</span></a>
+                </div>
+                <div class="mobile-menu-category-title">Categories</div>
+                <div class="mobile-menu-section">
+                    <a href="${basePath}tools.html#media" class="mobile-link cat-link-media ${activeHash === 'media' ? 'active' : ''}"><i class="fas fa-video"></i><span>Media Tools</span></a>
+                    <a href="${basePath}tools.html#ai" class="mobile-link cat-link-ai ${activeHash === 'ai' ? 'active' : ''}"><i class="fas fa-wand-magic-sparkles"></i><span>AI Tools</span></a>
+                    <a href="${basePath}tools.html#image" class="mobile-link cat-link-image ${activeHash === 'image' ? 'active' : ''}"><i class="fas fa-image"></i><span>Image Editor</span></a>
+                    <a href="${basePath}tools.html#code" class="mobile-link cat-link-code ${activeHash === 'code' ? 'active' : ''}"><i class="fas fa-code"></i><span>Code Editors</span></a>
+                    <a href="${basePath}tools.html#calc" class="mobile-link cat-link-calc ${activeHash === 'calc' ? 'active' : ''}"><i class="fas fa-calculator"></i><span>Calculators</span></a>
+                </div>
+                <div class="mobile-menu-category-title">Company</div>
+                <div class="mobile-menu-section">
+                    <a href="${basePath}about.html" class="mobile-link ${isMobileActive('about.html') ? 'active' : ''}"><i class="fas fa-info-circle"></i><span>About</span></a>
+                    <a href="${basePath}privacy.html" class="mobile-link ${isMobileActive('privacy.html') ? 'active' : ''}"><i class="fas fa-shield-alt"></i><span>Privacy</span></a>
+                    <a href="${basePath}terms.html" class="mobile-link ${isMobileActive('terms.html') ? 'active' : ''}"><i class="fas fa-file-contract"></i><span>Terms</span></a>
+                    <a href="${basePath}contact.html" class="mobile-link ${isMobileActive('contact.html') ? 'active' : ''}"><i class="fas fa-envelope"></i><span>Contact</span></a>
+                </div>
+            </div>
+            <div class="mobile-menu-footer">
+                <button type="button" class="mobile-link" id="mobileDarkToggle">
+                    <i class="fas ${isDark ? 'fa-sun' : 'fa-moon'}"></i><span>${isDark ? 'Light Mode' : 'Dark Mode'}</span>
+                </button>`;
         
         if (user) {
-            menuLinks += `<div class="mobile-user-info"><i class="fas fa-user"></i><span>${user.email}</span></div>
-                <a href="#" class="mobile-link mobile-logout" id="mobileLogout"><i class="fas fa-sign-out-alt"></i> Logout</a>
-                <a href="#" class="mobile-link mobile-delete" id="mobileDeleteAccount"><i class="fas fa-trash-alt"></i> Delete Account</a>`;
+            menuLinks += `
+                <div class="mobile-user-info">
+                    <span class="sidebar-avatar">${userInitial}</span>
+                    <span class="sidebar-user-name">${userName}</span>
+                </div>
+                <a href="#" class="mobile-link mobile-logout" id="mobileLogout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+                <a href="#" class="mobile-link mobile-delete" id="mobileDeleteAccount"><i class="fas fa-trash-alt"></i><span>Delete Account</span></a>`;
         } else {
-            menuLinks += `<a href="${basePath}login.html" class="mobile-link">Login</a>
-                <a href="${basePath}signup.html" class="mobile-link mobile-cta">Sign Up</a>`;
+            menuLinks += `
+                <a href="${basePath}login.html" class="mobile-link"><i class="fas fa-sign-in-alt"></i><span>Login</span></a>
+                <a href="${basePath}signup.html" class="mobile-link mobile-cta"><i class="fas fa-user-plus"></i><span>Sign Up</span></a>`;
         }
         menuLinks += `</div>`;
         menu.innerHTML = menuLinks;
         
         document.querySelector('.mobile-menu-close')?.addEventListener('click', closeMenu);
+        menu.querySelectorAll('a.mobile-link').forEach(a => {
+            if (a.id !== 'mobileLogout' && a.id !== 'mobileDeleteAccount') {
+                a.addEventListener('click', closeMenu);
+            }
+        });
         document.getElementById('mobileLogout')?.addEventListener('click', (e) => { e.preventDefault(); closeMenu(); showLogoutConfirmation(); });
         document.getElementById('mobileDeleteAccount')?.addEventListener('click', (e) => { e.preventDefault(); closeMenu(); window.deleteUserAccount(); });
         
@@ -700,18 +756,13 @@ if (mobileBtn) {
         if (mobileDarkToggle) {
             mobileDarkToggle.onclick = (e) => {
                 e.preventDefault();
-                document.body.classList.toggle('dark-mode');
-                const isDark = document.body.classList.contains('dark-mode');
-                localStorage.setItem('darkMode', isDark);
-                mobileDarkToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light Mode' : '<i class="fas fa-moon"></i> Dark Mode';
-                const mainIcon = document.querySelector('.theme-toggle i');
-                if (mainIcon) mainIcon.className = isDark ? 'fas fa-sun' : 'far fa-moon';
+                applyDarkMode(!document.body.classList.contains('dark-mode'));
             };
-            if (document.body.classList.contains('dark-mode')) mobileDarkToggle.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
         }
     }
     
     updateMobileMenu();
+    window.addEventListener('hashchange', updateMobileMenu);
     auth.onAuthStateChanged(() => updateMobileMenu());
     
     function closeMenu() { menu.classList.remove('active'); overlay.classList.remove('active'); document.body.style.overflow = ''; }
@@ -775,7 +826,7 @@ function initDesktopSidebar() {
         
         function isActive(href) {
             if (href === 'index.html' && (currentPath === '/' || currentPath === '/index.html' || currentPath.endsWith('index.html'))) return true;
-            if (href === 'tools.html' && (currentPath.includes('tools.html') || currentPath === '/tools.html')) return true;
+            if (href === 'tools.html' && (currentPath.includes('tools.html') || currentPath === '/tools.html') && !window.location.hash) return true;
             if (href === 'changelog.html' && (currentPath.includes('changelog') || currentPath.includes('changelog.html'))) return true;
             if (href === 'about.html' && (currentPath.includes('about') || currentPath.includes('about.html'))) return true;
             if (href === 'privacy.html' && (currentPath.includes('privacy') || currentPath.includes('privacy.html'))) return true;
@@ -783,46 +834,64 @@ function initDesktopSidebar() {
             if (href === 'contact.html' && (currentPath.includes('contact') || currentPath.includes('contact.html'))) return true;
             return false;
         }
+        const activeHash = currentPath.includes('tools.html') ? window.location.hash.replace('#', '') : '';
+        const isDark = document.body.classList.contains('dark-mode');
+        const userName = user ? user.email.split('@')[0] : '';
+        const userInitial = userName ? userName.charAt(0).toUpperCase() : 'U';
         
-        let html = `<div class="desktop-sidebar-header"><div class="desktop-sidebar-logo"><i class="fas fa-star"></i><span>ToolsNova</span></div></div>
-            <div class="desktop-sidebar-links">
-            <a href="${basePath}index.html" class="desktop-sidebar-link ${isActive('index.html') ? 'active' : ''}" data-tooltip="Home"><i class="fas fa-home"></i><span>Home</span></a>
-            <a href="${basePath}tools.html" class="desktop-sidebar-link ${isActive('tools.html') ? 'active' : ''}" data-tooltip="All Tools"><i class="fas fa-tools"></i><span>All Tools</span></a>
-            <a href="${basePath}changelog.html" class="desktop-sidebar-link ${isActive('changelog.html') ? 'active' : ''}" data-tooltip="What's New"><i class="fa-solid fa-rocket"></i><span>What's New!</span></a>
-            <div class="desktop-sidebar-category-title">For You! 🔥</div>
-            <a href="${basePath}tools.html#media" class="desktop-sidebar-link" data-tooltip="Media Tools"><i class="fas fa-video"></i><span>Media Tools</span></a>
-            <a href="${basePath}tools.html#ai" class="desktop-sidebar-link" data-tooltip="AI Tools"><i class="fa-solid fa-gear"></i><span>AI Tools</span></a>
-            <a href="${basePath}tools.html#image" class="desktop-sidebar-link" data-tooltip="Image Editor"><i class="fas fa-paint-brush"></i><span>Image Editor</span></a>
-            <a href="${basePath}tools.html#code" class="desktop-sidebar-link" data-tooltip="Code Editors"><i class="fas fa-code"></i><span>Code Editors</span></a>
-            <a href="${basePath}tools.html#calc" class="desktop-sidebar-link" data-tooltip="Calculators"><i class="fas fa-calculator"></i><span>Calculators</span></a>
-            <div class="desktop-sidebar-divider"></div>
-            <a href="${basePath}about.html" class="desktop-sidebar-link ${isActive('about.html') ? 'active' : ''}" data-tooltip="About"><i class="fas fa-info-circle"></i><span>About</span></a>
-            <a href="${basePath}privacy.html" class="desktop-sidebar-link ${isActive('privacy.html') ? 'active' : ''}" data-tooltip="Privacy"><i class="fas fa-shield-alt"></i><span>Privacy</span></a>
-            <a href="${basePath}terms.html" class="desktop-sidebar-link ${isActive('terms.html') ? 'active' : ''}" data-tooltip="Terms"><i class="fas fa-file-contract"></i><span>Terms</span></a>
-            <a href="${basePath}contact.html" class="desktop-sidebar-link ${isActive('contact.html') ? 'active' : ''}" data-tooltip="Contact"><i class="fas fa-envelope"></i><span>Contact</span></a>
-            <div class="desktop-sidebar-divider"></div>
-            <button class="desktop-sidebar-link" id="desktopDarkToggle"><i class="fas ${document.body.classList.contains('dark-mode') ? 'fa-sun' : 'fa-moon'}"></i><span>${document.body.classList.contains('dark-mode') ? 'Light Mode' : 'Dark Mode'}</span></button>`;
+        let html = `
+            <div class="desktop-sidebar-header">
+                <a href="${basePath}index.html" class="desktop-sidebar-logo">
+                    <span class="sidebar-logo-mark"><i class="fas fa-star"></i></span>
+                    <span class="sidebar-logo-text">ToolsNova</span>
+                </a>
+            </div>
+            <div class="desktop-sidebar-nav">
+                <div class="desktop-sidebar-section">
+                    <a href="${basePath}index.html" class="desktop-sidebar-link ${isActive('index.html') ? 'active' : ''}" data-tooltip="Home"><i class="fas fa-home"></i><span>Home</span></a>
+                    <a href="${basePath}tools.html" class="desktop-sidebar-link ${isActive('tools.html') ? 'active' : ''}" data-tooltip="All Tools"><i class="fas fa-border-all"></i><span>All Tools</span></a>
+                    <a href="${basePath}changelog.html" class="desktop-sidebar-link ${isActive('changelog.html') ? 'active' : ''}" data-tooltip="What's New"><i class="fas fa-rocket"></i><span>What's New</span></a>
+                </div>
+                <div class="desktop-sidebar-category-title">Categories</div>
+                <div class="desktop-sidebar-section">
+                    <a href="${basePath}tools.html#media" class="desktop-sidebar-link cat-link-media ${activeHash === 'media' ? 'active' : ''}" data-tooltip="Media Tools"><i class="fas fa-video"></i><span>Media Tools</span></a>
+                    <a href="${basePath}tools.html#ai" class="desktop-sidebar-link cat-link-ai ${activeHash === 'ai' ? 'active' : ''}" data-tooltip="AI Tools"><i class="fas fa-wand-magic-sparkles"></i><span>AI Tools</span></a>
+                    <a href="${basePath}tools.html#image" class="desktop-sidebar-link cat-link-image ${activeHash === 'image' ? 'active' : ''}" data-tooltip="Image Editor"><i class="fas fa-image"></i><span>Image Editor</span></a>
+                    <a href="${basePath}tools.html#code" class="desktop-sidebar-link cat-link-code ${activeHash === 'code' ? 'active' : ''}" data-tooltip="Code Editors"><i class="fas fa-code"></i><span>Code Editors</span></a>
+                    <a href="${basePath}tools.html#calc" class="desktop-sidebar-link cat-link-calc ${activeHash === 'calc' ? 'active' : ''}" data-tooltip="Calculators"><i class="fas fa-calculator"></i><span>Calculators</span></a>
+                </div>
+                <div class="desktop-sidebar-category-title">Company</div>
+                <div class="desktop-sidebar-section">
+                    <a href="${basePath}about.html" class="desktop-sidebar-link ${isActive('about.html') ? 'active' : ''}" data-tooltip="About"><i class="fas fa-info-circle"></i><span>About</span></a>
+                    <a href="${basePath}privacy.html" class="desktop-sidebar-link ${isActive('privacy.html') ? 'active' : ''}" data-tooltip="Privacy"><i class="fas fa-shield-alt"></i><span>Privacy</span></a>
+                    <a href="${basePath}terms.html" class="desktop-sidebar-link ${isActive('terms.html') ? 'active' : ''}" data-tooltip="Terms"><i class="fas fa-file-contract"></i><span>Terms</span></a>
+                    <a href="${basePath}contact.html" class="desktop-sidebar-link ${isActive('contact.html') ? 'active' : ''}" data-tooltip="Contact"><i class="fas fa-envelope"></i><span>Contact</span></a>
+                </div>
+            </div>
+            <div class="desktop-sidebar-footer">
+                <button type="button" class="desktop-sidebar-link" id="desktopDarkToggle" data-tooltip="${isDark ? 'Light Mode' : 'Dark Mode'}">
+                    <i class="fas ${isDark ? 'fa-sun' : 'fa-moon'}"></i><span>${isDark ? 'Light Mode' : 'Dark Mode'}</span>
+                </button>`;
         
         if (user) {
-            html += `<div class="desktop-sidebar-divider"></div><div class="desktop-sidebar-user-info"><i class="fas fa-user-circle"></i><span>${user.email.split('@')[0]}</span></div>
-                <a href="#" class="desktop-sidebar-link desktop-sidebar-logout" id="desktopSidebarLogout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
-                <a href="#" class="desktop-sidebar-link desktop-sidebar-delete" id="desktopDeleteAccount"><i class="fas fa-trash-alt"></i><span>Delete Account</span></a>`;
+            html += `
+                <div class="desktop-sidebar-user-info" data-tooltip="${userName}">
+                    <span class="sidebar-avatar">${userInitial}</span>
+                    <span class="sidebar-user-name">${userName}</span>
+                </div>
+                <a href="#" class="desktop-sidebar-link desktop-sidebar-logout" id="desktopSidebarLogout" data-tooltip="Logout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+                <a href="#" class="desktop-sidebar-link desktop-sidebar-delete" id="desktopDeleteAccount" data-tooltip="Delete Account"><i class="fas fa-trash-alt"></i><span>Delete Account</span></a>`;
         } else {
-            html += `<div class="desktop-sidebar-divider"></div><a href="${basePath}login.html" class="desktop-sidebar-link"><i class="fas fa-sign-in-alt"></i><span>Login</span></a>
-                <a href="${basePath}signup.html" class="desktop-sidebar-link desktop-sidebar-cta"><i class="fas fa-user-plus"></i><span>Sign Up</span></a>`;
+            html += `
+                <a href="${basePath}login.html" class="desktop-sidebar-link" data-tooltip="Login"><i class="fas fa-sign-in-alt"></i><span>Login</span></a>
+                <a href="${basePath}signup.html" class="desktop-sidebar-link desktop-sidebar-cta" data-tooltip="Sign Up"><i class="fas fa-user-plus"></i><span>Sign Up</span></a>`;
         }
         html += `</div>`;
         
         if (sidebar.innerHTML !== html) sidebar.innerHTML = html;
         
-        document.getElementById('desktopDarkToggle')?.addEventListener('click', () => { 
-            document.body.classList.toggle('dark-mode'); 
-            const isDark = document.body.classList.contains('dark-mode'); 
-            localStorage.setItem('darkMode', isDark); 
-            const btn = document.getElementById('desktopDarkToggle'); 
-            if(btn) btn.innerHTML = isDark ? '<i class="fas fa-sun"></i><span>Light Mode</span>' : '<i class="fas fa-moon"></i><span>Dark Mode</span>'; 
-            const mainIcon = document.querySelector('.theme-toggle i'); 
-            if(mainIcon) mainIcon.className = isDark ? 'fas fa-sun' : 'far fa-moon'; 
+        document.getElementById('desktopDarkToggle')?.addEventListener('click', () => {
+            applyDarkMode(!document.body.classList.contains('dark-mode'));
         });
         
         document.getElementById('desktopSidebarLogout')?.addEventListener('click', (e) => { 
@@ -837,6 +906,7 @@ function initDesktopSidebar() {
     }
     
     updateSidebarContent();
+    window.addEventListener('hashchange', updateSidebarContent);
     
     if (auth) {
         auth.onAuthStateChanged(() => updateSidebarContent());
